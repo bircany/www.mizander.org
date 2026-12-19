@@ -455,10 +455,10 @@ export default function HomePage() {
 
           <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4 lg:gap-8">
             {[
-              { icon: "send", value: 954, suffix: "+", label: t("home.shipments"), sublabel: t("home.statSublabels.0") },
-              { icon: "group", value: 3588, suffix: "", label: t("home.supporters"), sublabel: t("home.statSublabels.1") },
-              { icon: "public", value: 10, suffix: "+", label: t("home.countries"), sublabel: t("home.statSublabels.2") },
-              { icon: "history", value: "2023", suffix: "", label: t("home.activeSince"), sublabel: t("home.statSublabels.3") },
+              { icon: "send", value: Number(t("home.statValues.0")) || 0, suffix: "+", label: t("home.shipments"), sublabel: t("home.statSublabels.0") },
+              { icon: "group", value: Number(t("home.statValues.1")) || 0, suffix: "", label: t("home.supporters"), sublabel: t("home.statSublabels.1") },
+              { icon: "public", value: Number(t("home.statValues.2")) || 0, suffix: "+", label: t("home.countries"), sublabel: t("home.statSublabels.2") },
+              { icon: "history", value: t("home.statValues.3"), suffix: "", label: t("home.activeSince"), sublabel: t("home.statSublabels.3") },
             ].map((stat, i) => (
               <div
                 key={i}

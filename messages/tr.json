@@ -40,20 +40,49 @@
     "heroDescription4": "Elbistan'daki Mizan Mescidi, namazın, ilmin ve dayanışmanın aynı çatı altında buluştuğu bir kardeşlik yuvasıdır.",
     "slideLabel": "Slayt {number}",
     "introDescription": "İlim ve hizmeti birlikte yürüten Mizan Derneği, medrese geleneğini yaşatırken ihtiyaç sahiplerine onurlu ve sürdürülebilir destek sunar. Kalıcı iyilik anlayışıyla nesillere dokunur.",
-    "introItems": ["Medrese ve İlim Eğitimi", "Sürekli Aşevi Hizmeti", "Burs ve Barınma Desteği", "Sosyal Yardım", "Manevi Çalışmalar"],
+    "introItems": [
+      "Medrese ve İlim Eğitimi",
+      "Sürekli Aşevi Hizmeti",
+      "Burs ve Barınma Desteği",
+      "Sosyal Yardım",
+      "Manevi Çalışmalar"
+    ],
     "meetFoundation": "Vakfımızı Tanıyın",
     "donationContactTitle": "Bağış ve İletişim",
     "donationContactDescription": "Vakfımıza bağışta bulunabilir, talebe olabilir ve faaliyetlerimiz ile ilgili bilgi sahibi edinebilirsiniz.",
     "aboutEyebrow": "Vakfımız Hakkında",
     "aboutHeading": "İlim ve Hizmeti Birlikte Yürüten Köklü Bir Vakıf",
     "aboutDescription": "Mizan Derneği, ilmi hayatın merkezine alan, hizmeti ise hayatın içine taşıyan bir anlayışla faaliyet gösterir. Medrese geleneğini yaşatırken, ihtiyaç sahiplerine onurlu ve sürdürülebilir destek sunmayı ilke edinir.",
-    "aboutFeatures": [{"title":"İlim Odaklı Eğitim","description":"Geleneksel medrese usulü ile modern eğitim yöntemlerini harmanlayan yapımızla, ilim talebelerini hem ilmi hem ahlaki yönden destekliyoruz."},{"title":"Sürekli Sosyal Hizmet","description":"Sadece dönemsel değil, yılın her günü devam eden aşevi ve sosyal yardım faaliyetleriyle ihtiyaç sahiplerinin yanında duruyoruz."},{"title":"Güven ve Emanet Bilinci","description":"Bağışları emanet bilinciyle yönetiyor, şeffaflık ve hesap verebilirlik ilkesinden asla taviz vermiyoruz."}],
+    "aboutFeatures": [
+      {
+        "title": "İlim Odaklı Eğitim",
+        "description": "Geleneksel medrese usulü ile modern eğitim yöntemlerini harmanlayan yapımızla, ilim talebelerini hem ilmi hem ahlaki yönden destekliyoruz."
+      },
+      {
+        "title": "Sürekli Sosyal Hizmet",
+        "description": "Sadece dönemsel değil, yılın her günü devam eden aşevi ve sosyal yardım faaliyetleriyle ihtiyaç sahiplerinin yanında duruyoruz."
+      },
+      {
+        "title": "Güven ve Emanet Bilinci",
+        "description": "Bağışları emanet bilinciyle yönetiyor, şeffaflık ve hesap verebilirlik ilkesinden asla taviz vermiyoruz."
+      }
+    ],
     "getToKnowUs": "Yakından Tanıyın",
     "motto": "İyilikte Mizan.",
     "statsHeading": "Rakamlarla Mizan Derneği",
     "statsDescription": "Her bağış bir hayatı değiştir. İşte ulaştığımız kardeşlerimizden bazıları.",
-    "statSublabels": ["Yardım Paketi", "Bağışçı", "Ülke", "Beraberiz"],
-    "gallery": ["Medrese Eğitimi", "Talebeye Destek", "Sürekli Aşevi", "Sosyal Yardım"],
+    "statSublabels": [
+      "Yardım Paketi",
+      "Bağışçı",
+      "Ülke",
+      "Beraberiz"
+    ],
+    "gallery": [
+      "Medrese Eğitimi",
+      "Talebeye Destek",
+      "Sürekli Aşevi",
+      "Sosyal Yardım"
+    ],
     "donationAreasEyebrow": "Bağış alanları",
     "donationAreasDescription": "Güncel bağış alanlarımız ve hedefleri bu bölümde listelenir.",
     "allDonationAreas": "Tüm bağış alanları",
@@ -64,22 +93,85 @@
     "noDonationAreas": "Yayınlanan bağış alanı bulunmuyor.",
     "quickDonationHeading": "Hangi Alanda Bağış Yapmak İstersiniz?",
     "quickDonationDescription": "İhtiyaç sahiplerine doğrudan ulaşan yardım kategorilerimizden birini seçin.",
-    "quickDonationCategories": ["Kurban", "Mescid", "Medrese", "Yetim", "Su Kuyusu", "Acil Yardım", "Sadaka"],
+    "quickDonationCategories": [
+      "Kurban",
+      "Mescid",
+      "Medrese",
+      "Yetim",
+      "Su Kuyusu",
+      "Acil Yardım",
+      "Sadaka"
+    ],
     "processEyebrow": "Bağış ve Destek Süreci",
     "processCardTitle": "Bir İyiliğe Sen de Ortak Ol",
     "processCardButton": "Bağış Yap / Destek Ol",
     "processHeading": "İyiliğe Katılmak Dört Adım",
     "processDescription": "Destek olmak istediğiniz alanı seçin; birkaç adımda güvenli bağışınızı tamamlayın. Her kayıt şeffaf biçimde işlenir.",
-    "processSteps": [{"title":"Bağış alanını seçin","description":"Size yakın gelen kampanyayı veya destek türünü belirleyin."},{"title":"Tutarı belirleyin","description":"Serbest tutarı ya da seçtiğiniz hisse/adet bilgisini girin."},{"title":"Bilgileri tamamlayın","description":"Gerekli iletişim bilgilerinizi güvenli ödeme ekranında kontrol edin."},{"title":"Desteğinizi iletin","description":"Ödeme onayından sonra bağış kaydınız oluşturulur."}],
+    "processSteps": [
+      {
+        "title": "Bağış alanını seçin",
+        "description": "Size yakın gelen kampanyayı veya destek türünü belirleyin."
+      },
+      {
+        "title": "Tutarı belirleyin",
+        "description": "Serbest tutarı ya da seçtiğiniz hisse/adet bilgisini girin."
+      },
+      {
+        "title": "Bilgileri tamamlayın",
+        "description": "Gerekli iletişim bilgilerinizi güvenli ödeme ekranında kontrol edin."
+      },
+      {
+        "title": "Desteğinizi iletin",
+        "description": "Ödeme onayından sonra bağış kaydınız oluşturulur."
+      }
+    ],
     "newsEyebrow": "Son Gelişmeler",
     "newsDescription": "Sahadan haberler, bağış alanı güncellemeleri ve duyurularımız.",
-    "newsItems": [{"date":"12 Mart 2024","title":"Ramazan Kumanya Dağıtımlarımız Başladı","description":"Elbistan genelinde ihtiyaç sahibi ailelerimize ulaşmaya devam ediyoruz..."},{"date":"05 Mart 2024","title":"Çad'da Yeni Su Kuyumuz Açıldı","description":"Temiz suya erişimi olmayan kardeşlerimiz için başlattığımız projemiz sonuç verdi."},{"date":"28 Şubat 2024","title":"Medrese Eğitim Dönemi Kayıtları","description":"Yeni dönem kayıtlarımız kontenjanlar dolmadan başlamıştır."}],
+    "newsItems": [
+      {
+        "date": "12 Mart 2024",
+        "title": "Ramazan Kumanya Dağıtımlarımız Başladı",
+        "description": "Elbistan genelinde ihtiyaç sahibi ailelerimize ulaşmaya devam ediyoruz..."
+      },
+      {
+        "date": "05 Mart 2024",
+        "title": "Çad'da Yeni Su Kuyumuz Açıldı",
+        "description": "Temiz suya erişimi olmayan kardeşlerimiz için başlattığımız projemiz sonuç verdi."
+      },
+      {
+        "date": "28 Şubat 2024",
+        "title": "Medrese Eğitim Dönemi Kayıtları",
+        "description": "Yeni dönem kayıtlarımız kontenjanlar dolmadan başlamıştır."
+      }
+    ],
     "storiesEyebrow": "Gönüllere Dokunanlar",
     "storiesDescription": "Yardımlarınızın ulaştığı yerlerden gerçek hikayeler ve sesler.",
-    "storiesItems": [{"quote":"Mizan Derneği sayesinde köylerimizde artık temiz su akıyor. Çocuklarımız hastalıklarla boğuşmuyor. Teşekkürler Elbistan, teşekkürler Türkiye.","author":"Abdullah J.","role":"Yerel Köy Muhtarı, Çad"},{"quote":"Gönüllü olarak katıldığım bu yardım seferberliğinde, bir yetimin yüzündeki gülümseme her şeye değerdi. Şeffaf ve dürüst çalışmanın karşılığı buydu.","author":"Mustafa K.","role":"Gönüllü Yardımsever"},{"quote":"Bir tabak sıcak yemeğin, bir talebenin duasına dönüşmesine burada şahit oldum. Mizan Derneği, iyiliği gerçekten yaşatıyor.","author":"Ayşe H.","role":"Gönüllü"}],
+    "storiesItems": [
+      {
+        "quote": "Mizan Derneği sayesinde köylerimizde artık temiz su akıyor. Çocuklarımız hastalıklarla boğuşmuyor. Teşekkürler Elbistan, teşekkürler Türkiye.",
+        "author": "Abdullah J.",
+        "role": "Yerel Köy Muhtarı, Çad"
+      },
+      {
+        "quote": "Gönüllü olarak katıldığım bu yardım seferberliğinde, bir yetimin yüzündeki gülümseme her şeye değerdi. Şeffaf ve dürüst çalışmanın karşılığı buydu.",
+        "author": "Mustafa K.",
+        "role": "Gönüllü Yardımsever"
+      },
+      {
+        "quote": "Bir tabak sıcak yemeğin, bir talebenin duasına dönüşmesine burada şahit oldum. Mizan Derneği, iyiliği gerçekten yaşatıyor.",
+        "author": "Ayşe H.",
+        "role": "Gönüllü"
+      }
+    ],
     "videoPrevious": "Önceki video",
     "videoNext": "Sonraki video",
-    "videoLabel": "Video {number}"
+    "videoLabel": "Video {number}",
+    "statValues": [
+      "954",
+      "3588",
+      "10",
+      "2023"
+    ]
   },
   "donate": {
     "title": "Hayır Yolculuğunuza Başlayın",
@@ -138,7 +230,12 @@
     "headingBefore": "Merhaba, ",
     "headingStrong": "benim adım Ahmet!",
     "description": "İhtiyaç sahibi bir çocuğu mutlu etmeye ne dersiniz? Bize katılın, bir çocuğun daha eğitimine katkı yapalım.",
-    "packages": {"food":"Yemek","stationery":"Kırtasiye","toy":"Oyuncak","clothing":"Giyecek"},
+    "packages": {
+      "food": "Yemek",
+      "stationery": "Kırtasiye",
+      "toy": "Oyuncak",
+      "clothing": "Giyecek"
+    },
     "supportPackage": "Ahmet için destek paketi",
     "total": "Toplam",
     "adding": "Sepete ekleniyor...",
@@ -147,8 +244,21 @@
   },
   "footer": {
     "description": "Elbistan merkezli Mizan Derneği, dünyanın dört bir yanındaki mazlumlara denge ve umut olmak için yola çıkmıştır.",
-    "quickLinks": ["Hakkımızda", "Talebe Ol", "Bağış ve Destek", "İletişim"],
-    "legalLinks": ["KVKK Aydınlatma Metni", "Gizlilik Politikası", "Çerez Politikası", "Kullanım Koşulları", "Bağış ve Destek Şartları", "Mesafeli Satış Sözleşmesi", "İade ve İptal Politikası"],
+    "quickLinks": [
+      "Hakkımızda",
+      "Talebe Ol",
+      "Bağış ve Destek",
+      "İletişim"
+    ],
+    "legalLinks": [
+      "KVKK Aydınlatma Metni",
+      "Gizlilik Politikası",
+      "Çerez Politikası",
+      "Kullanım Koşulları",
+      "Bağış ve Destek Şartları",
+      "Mesafeli Satış Sözleşmesi",
+      "İade ve İptal Politikası"
+    ],
     "address": "Şehit Mehmet Efendi Bulvarı No:42|Elbistan, Kahramanmaraş",
     "copyright": "© 2024 Mizan Derneği. Tüm Hakları Saklıdır.",
     "organization": "Mizan İnsani Yardım Derneği",

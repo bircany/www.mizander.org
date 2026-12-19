@@ -67,7 +67,9 @@ const dirMap: Record<Locale, "ltr" | "rtl"> = {
   ar: "rtl",
 };
 
-export function LanguageProvider({ children }: { children: ReactNode }) {
+export type TextOverrides = Partial<Record<Locale, Record<string, string>>>;
+
+export function LanguageProvider({ children, overrides }: { children: ReactNode; overrides?: TextOverrides }) {
   const router = useRouter();
   const [locale, setLocaleState] = useState<Locale>("tr");
   const [messages, setMessages] = useState<Record<string, string>>(messagesCache.tr);
@@ -101,8 +103,8 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const t = useCallback(
-    (key: string) => messages[key] || key,
-    [messages]
+    (key: string) => overrides?.[locale]?.[key] || messages[key] || key,
+    [messages, overrides, locale]
   );
 
   return (

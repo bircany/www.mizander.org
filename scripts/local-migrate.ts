@@ -7,14 +7,15 @@ import pg from "pg";
 
 const root = resolve(".local/mizan-postgres");
 mkdirSync(resolve(".local"), { recursive: true });
-if (!existsSync(root)) execFileSync("initdb", ["-D", root, "-U", "postgres", "--auth-local=trust", "--auth-host=trust"], { stdio: "ignore" });
-try { execFileSync("pg_ctl", ["-D", root, "status"], { stdio: "ignore" }); }
+const external = process.env.MIZAN_LOCAL_PG_EXTERNAL === "1"; // Docker/başka yerel Postgres
+if (!external && !existsSync(root)) execFileSync("initdb", ["-D", root, "-U", "postgres", "--auth-local=trust", "--auth-host=trust"], { stdio: "ignore" });
+if (!external) try { execFileSync("pg_ctl", ["-D", root, "status"], { stdio: "ignore" }); }
 catch { execFileSync("pg_ctl", ["-D", root, "-l", resolve(".local/postgres.log"), "-o", "-p 55440 -h 127.0.0.1", "start"], { stdio: "inherit" }); }
 const base = { host: "127.0.0.1", port: 55440, user: "postgres" };
 const admin = new pg.Client({ ...base, database: "postgres" });
 await admin.connect();
 const directory = (await admin.query("show data_directory")).rows[0].data_directory;
-if (resolve(directory) !== root) throw new Error("Port başka kümeye ait; durduruldu.");
+if (!external && resolve(directory) !== root) throw new Error("Port başka kümeye ait; durduruldu.");
 if (!(await admin.query("select 1 from pg_database where datname='mizan_acceptance_local'")).rowCount) await admin.query("create database mizan_acceptance_local");
 await admin.end();
 const db = new pg.Client({ ...base, database: "mizan_acceptance_local" });
