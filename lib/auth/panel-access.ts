@@ -28,6 +28,11 @@ export const PANEL_ROUTE_ACCESS = {
   auditLogs: ["admin"],
   systemPayments: ["admin"],
   contactMessages: ["admin"],
+  summary: ["admin"],
+  kvUpload: ["admin", "field_operator"],
+  kvDonors: ["admin"],
+  kvGallery: ["admin"],
+  kvReport: ["admin"],
 } as const satisfies Record<string, readonly UserRole[]>;
 
 export type PanelRouteKey = keyof typeof PANEL_ROUTE_ACCESS;
@@ -87,37 +92,25 @@ export type PanelQuickAccessItem = {
 export const PANEL_NAVIGATION_GROUPS: readonly PanelNavigationGroup[] = [
   {
     id: "workspace",
-    label: "Çalışma alanı",
+    label: "Kurban Video",
     items: [
-      {
-        href: "/panel",
-        icon: "dashboard",
-        isAvailable: true,
-        label: "Genel bakış",
-        roles: PANEL_ROUTE_ACCESS.dashboard,
-        route: "dashboard",
-      },
-      {
-        href: "/panel/bagislar",
-        icon: "reports",
-        isAvailable: true,
-        label: "Bağış Dashboard",
-        roles: PANEL_ROUTE_ACCESS.donations,
-        route: "donations",
-      },
+      { href: "/panel/ozet", icon: "dashboard", isAvailable: true, label: "Özet", roles: PANEL_ROUTE_ACCESS.summary, route: "summary" },
+      { href: "/panel/odemeler", icon: "payments", isAvailable: true, label: "Ödemeler", roles: PANEL_ROUTE_ACCESS.payments, route: "payments" },
+      { href: "/panel/kurban/yukle", icon: "videoDelivery", isAvailable: true, label: "Video Yükle", roles: PANEL_ROUTE_ACCESS.kvUpload, route: "kvUpload" },
+      { href: "/panel/kurban/bagiscilar", icon: "users", isAvailable: true, label: "Bağışçılar", roles: PANEL_ROUTE_ACCESS.kvDonors, route: "kvDonors" },
+      { href: "/panel/kurban/galeri", icon: "media", isAvailable: true, label: "Galeri ve Gönder", roles: PANEL_ROUTE_ACCESS.kvGallery, route: "kvGallery" },
+      { href: "/panel/kurban/rapor", icon: "reports", isAvailable: true, label: "Excel / Rapor", roles: PANEL_ROUTE_ACCESS.kvReport, route: "kvReport" },
     ],
   },
   {
     id: "management",
     label: "Yönetim",
     items: [
-      { href: "/panel/bagis-yonetimi", icon: "donationManagement", isAvailable: true, label: "Bağış Yönetimi", roles: PANEL_ROUTE_ACCESS.donationManagement, route: "donationManagement" },
-      { href: "/panel/video-teslimat", icon: "videoDelivery", isAvailable: true, label: "Video Teslimat", roles: PANEL_ROUTE_ACCESS.videoDelivery, route: "videoDelivery" },
+      { href: "/panel/metinler", icon: "pages", isAvailable: true, label: "Site Metinleri", roles: PANEL_ROUTE_ACCESS.content, route: "content" },
+      { href: "/panel/icerikler", icon: "content", isAvailable: true, label: "Haberler ve Sayfalar", roles: PANEL_ROUTE_ACCESS.content, route: "content" },
+      { href: "/panel/mesajlar", icon: "contactMessages", isAvailable: true, label: "İletişim Mesajları", roles: PANEL_ROUTE_ACCESS.contactMessages, route: "contactMessages" },
       { href: "/panel/whatsapp", icon: "whatsapp", isAvailable: true, label: "WhatsApp Bağlantısı", roles: PANEL_ROUTE_ACCESS.whatsapp, route: "whatsapp" },
-      { href: "/panel/icerikler", icon: "content", isAvailable: true, label: "İçerikler", roles: PANEL_ROUTE_ACCESS.content, route: "content" },
-      { href: "/panel/mesajlar", icon: "contactMessages", isAvailable: true, label: "Mesajlar", roles: PANEL_ROUTE_ACCESS.contactMessages, route: "contactMessages" },
       { href: "/panel/kullanicilar", icon: "users", isAvailable: true, label: "Kullanıcılar", roles: PANEL_ROUTE_ACCESS.users, route: "users" },
-      { href: "/panel/ayarlar", icon: "settings", isAvailable: true, label: "Denetim ve Ayarlar", roles: PANEL_ROUTE_ACCESS.settings, route: "settings" },
     ],
   },
 ];

@@ -7,7 +7,7 @@ import Header from "@/components/layout/Header";
 import MobileBottomNav from "@/components/layout/MobileBottomNav";
 import { CartProvider } from "@/lib/cart-context";
 import { CurrencyProvider } from "@/lib/currency-context";
-import { LanguageProvider } from "@/lib/language-context";
+import { LanguageProvider, type TextOverrides } from "@/lib/language-context";
 
 function isStandaloneRoute(pathname: string) {
   return pathname.startsWith("/panel") || pathname.startsWith("/operasyon") || pathname.startsWith("/admin");
@@ -15,14 +15,16 @@ function isStandaloneRoute(pathname: string) {
 
 export default function LayoutWrapper({
   children,
+  textOverrides,
 }: {
   children: React.ReactNode;
+  textOverrides?: TextOverrides;
 }) {
   const pathname = usePathname();
   const standalone = isStandaloneRoute(pathname);
 
   return (
-    <LanguageProvider>
+    <LanguageProvider overrides={textOverrides}>
       <CartProvider>
         <CurrencyProvider>
           {!standalone ? <Header /> : null}

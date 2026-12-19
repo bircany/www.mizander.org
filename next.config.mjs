@@ -8,6 +8,8 @@ const supabaseHostname = supabaseUrl ? new URL(supabaseUrl).hostname : null;
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Coolify/Docker için küçük, kendi kendine yeten çıktı (Vercel bunu yok sayar).
+  output: process.env.NEXT_OUTPUT === "standalone" ? "standalone" : undefined,
   async redirects() {
     return [
       {
@@ -25,16 +27,17 @@ const nextConfig = {
         destination: "/video/:token",
         permanent: false,
       },
-      {
-        source: "/panel/kurban/:path*",
-        destination: "/panel/video-teslimat",
-        permanent: false,
-      },
-      {
-        source: "/panel/saha/:path*",
-        destination: "/panel/video-teslimat",
-        permanent: false,
-      },
+      { source: "/panel/bagis-yonetimi", destination: "/panel", permanent: false },
+      { source: "/panel/video-teslimat", destination: "/panel", permanent: false },
+      { source: "/panel/teslimatlar", destination: "/panel", permanent: false },
+      { source: "/panel/iadeler", destination: "/panel", permanent: false },
+      { source: "/panel/raporlar", destination: "/panel", permanent: false },
+      { source: "/panel/sistem/:path*", destination: "/panel", permanent: false },
+      { source: "/panel/denetim", destination: "/panel", permanent: false },
+      { source: "/panel/ayarlar", destination: "/panel", permanent: false },
+      { source: "/panel/saha/:path*", destination: "/panel", permanent: false },
+      { source: "/operasyon/:path*", destination: "/panel", permanent: false },
+      { source: "/panel/bagislar", destination: "/panel/ozet", permanent: false },
     ];
   },
   experimental: {

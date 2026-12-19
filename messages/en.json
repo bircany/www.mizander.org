@@ -40,20 +40,49 @@
     "heroDescription4": "Mizan Mosque in Elbistan is a home of fellowship where prayer, knowledge, and solidarity come together under one roof.",
     "slideLabel": "Slide {number}",
     "introDescription": "Working together in knowledge and service, Mizan Association sustains the madrasa tradition while providing dignified, sustainable support to people in need. Its lasting goodness touches generations.",
-    "introItems": ["Madrasa and Religious Education", "Continuous Community Kitchen Service", "Scholarship and Accommodation Support", "Social Assistance", "Spiritual Activities"],
+    "introItems": [
+      "Madrasa and Religious Education",
+      "Continuous Community Kitchen Service",
+      "Scholarship and Accommodation Support",
+      "Social Assistance",
+      "Spiritual Activities"
+    ],
     "meetFoundation": "Discover Our Foundation",
     "donationContactTitle": "Donate and Contact",
     "donationContactDescription": "You can donate to our foundation, apply as a student, and learn more about our activities.",
     "aboutEyebrow": "About Our Foundation",
     "aboutHeading": "A Rooted Foundation Advancing Knowledge and Service Together",
     "aboutDescription": "Mizan Association works with an approach that places knowledge at the center of life and brings service into everyday life. It embraces the madrasa tradition while making dignified, sustainable support a principle.",
-    "aboutFeatures": [{"title":"Education Centered on Knowledge","description":"By combining the traditional madrasa method with modern educational approaches, we support students both academically and morally."},{"title":"Continuous Social Service","description":"We stand with people in need through community kitchen and social assistance work that continues every day of the year, not only seasonally."},{"title":"Trust and Responsibility","description":"We manage donations as a trust and never compromise on transparency and accountability."}],
+    "aboutFeatures": [
+      {
+        "title": "Education Centered on Knowledge",
+        "description": "By combining the traditional madrasa method with modern educational approaches, we support students both academically and morally."
+      },
+      {
+        "title": "Continuous Social Service",
+        "description": "We stand with people in need through community kitchen and social assistance work that continues every day of the year, not only seasonally."
+      },
+      {
+        "title": "Trust and Responsibility",
+        "description": "We manage donations as a trust and never compromise on transparency and accountability."
+      }
+    ],
     "getToKnowUs": "Get to Know Us",
     "motto": "Goodness in Balance.",
     "statsHeading": "Mizan Association in Numbers",
     "statsDescription": "Every donation changes a life. Here are some of the people we have reached.",
-    "statSublabels": ["Aid Packages", "Donors", "Countries", "Together"],
-    "gallery": ["Madrasa Education", "Support for Students", "Continuous Community Kitchen", "Social Assistance"],
+    "statSublabels": [
+      "Aid Packages",
+      "Donors",
+      "Countries",
+      "Together"
+    ],
+    "gallery": [
+      "Madrasa Education",
+      "Support for Students",
+      "Continuous Community Kitchen",
+      "Social Assistance"
+    ],
     "donationAreasEyebrow": "Donation Areas",
     "donationAreasDescription": "Our current donation areas and their targets are listed here.",
     "allDonationAreas": "All donation areas",
@@ -64,22 +93,85 @@
     "noDonationAreas": "There are no published donation areas.",
     "quickDonationHeading": "Which Area Would You Like to Support?",
     "quickDonationDescription": "Choose one of our aid categories that directly reaches people in need.",
-    "quickDonationCategories": ["Qurbani", "Mosque", "Madrasa", "Orphan", "Water Well", "Emergency Aid", "Sadaqah"],
+    "quickDonationCategories": [
+      "Qurbani",
+      "Mosque",
+      "Madrasa",
+      "Orphan",
+      "Water Well",
+      "Emergency Aid",
+      "Sadaqah"
+    ],
     "processEyebrow": "Donation and Support Process",
     "processCardTitle": "Be Part of a Good Deed",
     "processCardButton": "Donate / Support",
     "processHeading": "Four Steps to Take Part in Goodness",
     "processDescription": "Choose the area you want to support and complete your secure donation in a few simple steps. Every record is processed transparently.",
-    "processSteps": [{"title":"Choose a donation area","description":"Select the campaign or support type closest to your intention."},{"title":"Set your amount","description":"Enter a free amount or the share/quantity you selected."},{"title":"Complete your details","description":"Review the required contact information on the secure payment screen."},{"title":"Send your support","description":"Your donation record is created after payment confirmation."}],
+    "processSteps": [
+      {
+        "title": "Choose a donation area",
+        "description": "Select the campaign or support type closest to your intention."
+      },
+      {
+        "title": "Set your amount",
+        "description": "Enter a free amount or the share/quantity you selected."
+      },
+      {
+        "title": "Complete your details",
+        "description": "Review the required contact information on the secure payment screen."
+      },
+      {
+        "title": "Send your support",
+        "description": "Your donation record is created after payment confirmation."
+      }
+    ],
     "newsEyebrow": "Latest Updates",
     "newsDescription": "News from the field, donation area updates, and our announcements.",
-    "newsItems": [{"date":"12 March 2024","title":"Our Ramadan Food Parcel Distribution Has Begun","description":"We continue reaching families in need across Elbistan..."},{"date":"05 March 2024","title":"Our New Water Well in Chad Has Opened","description":"Our project for brothers and sisters without access to clean water has reached its goal."},{"date":"28 February 2024","title":"Madrasa Term Registration","description":"Registration for the new term has started before places are filled."}],
+    "newsItems": [
+      {
+        "date": "12 March 2024",
+        "title": "Our Ramadan Food Parcel Distribution Has Begun",
+        "description": "We continue reaching families in need across Elbistan..."
+      },
+      {
+        "date": "05 March 2024",
+        "title": "Our New Water Well in Chad Has Opened",
+        "description": "Our project for brothers and sisters without access to clean water has reached its goal."
+      },
+      {
+        "date": "28 February 2024",
+        "title": "Madrasa Term Registration",
+        "description": "Registration for the new term has started before places are filled."
+      }
+    ],
     "storiesEyebrow": "Those We Touch",
     "storiesDescription": "Real stories and voices from the places your support reaches.",
-    "storiesItems": [{"quote":"Thanks to Mizan Association, clean water now flows in our villages. Our children are no longer struggling with illnesses. Thank you, Elbistan; thank you, Türkiye.","author":"Abdullah J.","role":"Local Village Head, Chad"},{"quote":"As a volunteer in this aid effort, the smile on an orphan's face made everything worthwhile. It was the reward of transparent and honest work.","author":"Mustafa K.","role":"Volunteer Supporter"},{"quote":"I witnessed a plate of warm food become a student's prayer here. Mizan Association truly keeps goodness alive.","author":"Ayşe H.","role":"Volunteer"}],
+    "storiesItems": [
+      {
+        "quote": "Thanks to Mizan Association, clean water now flows in our villages. Our children are no longer struggling with illnesses. Thank you, Elbistan; thank you, Türkiye.",
+        "author": "Abdullah J.",
+        "role": "Local Village Head, Chad"
+      },
+      {
+        "quote": "As a volunteer in this aid effort, the smile on an orphan's face made everything worthwhile. It was the reward of transparent and honest work.",
+        "author": "Mustafa K.",
+        "role": "Volunteer Supporter"
+      },
+      {
+        "quote": "I witnessed a plate of warm food become a student's prayer here. Mizan Association truly keeps goodness alive.",
+        "author": "Ayşe H.",
+        "role": "Volunteer"
+      }
+    ],
     "videoPrevious": "Previous video",
     "videoNext": "Next video",
-    "videoLabel": "Video {number}"
+    "videoLabel": "Video {number}",
+    "statValues": [
+      "954",
+      "3588",
+      "10",
+      "2023"
+    ]
   },
   "donate": {
     "title": "Start Your Charity Journey",
@@ -138,7 +230,12 @@
     "headingBefore": "Hello, ",
     "headingStrong": "my name is Ahmet!",
     "description": "Would you like to make a child in need happy? Join us and help support one more child's education.",
-    "packages": {"food":"Food","stationery":"School Supplies","toy":"Toy","clothing":"Clothing"},
+    "packages": {
+      "food": "Food",
+      "stationery": "School Supplies",
+      "toy": "Toy",
+      "clothing": "Clothing"
+    },
     "supportPackage": "Support package for Ahmet",
     "total": "Total",
     "adding": "Adding to cart...",
@@ -147,8 +244,21 @@
   },
   "footer": {
     "description": "Based in Elbistan, Mizan Association set out to bring balance and hope to oppressed people around the world.",
-    "quickLinks": ["About Us", "Become a Student", "Donate and Support", "Contact"],
-    "legalLinks": ["Data Protection Notice", "Privacy Policy", "Cookie Policy", "Terms of Use", "Donation and Support Terms", "Distance Sales Contract", "Return and Cancellation Policy"],
+    "quickLinks": [
+      "About Us",
+      "Become a Student",
+      "Donate and Support",
+      "Contact"
+    ],
+    "legalLinks": [
+      "Data Protection Notice",
+      "Privacy Policy",
+      "Cookie Policy",
+      "Terms of Use",
+      "Donation and Support Terms",
+      "Distance Sales Contract",
+      "Return and Cancellation Policy"
+    ],
     "address": "Şehit Mehmet Efendi Boulevard No:42|Elbistan, Kahramanmaraş",
     "copyright": "© 2024 Mizan Association. All Rights Reserved.",
     "organization": "Mizan Humanitarian Aid Association",
