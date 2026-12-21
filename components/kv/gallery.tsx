@@ -54,6 +54,9 @@ export function Gallery({ videos, isAdmin }: { videos: KvVideo[]; isAdmin: boole
               <p className="text-xs text-[var(--admin-muted)]">{v.last_sent_at ? `Son gönderim: ${when(v.last_sent_at)}` : "Henüz gönderilmedi"}</p>
               <span className={`mt-1 inline-block text-xs font-medium ${selected?.id === v.id ? "text-[var(--admin-primary-strong)]" : "text-[var(--admin-muted)]"}`}>{selected?.id === v.id ? "Seçildi" : "Göndermek için seç"}</span>
             </button>
+            {isAdmin ? (
+              <button aria-label={`${nameOf(v)} videosunu sil`} className="absolute left-2 top-2 z-10 grid size-7 place-items-center rounded-full bg-red-600 text-white shadow hover:bg-red-700" disabled={pending} onClick={() => confirm(`"${nameOf(v)}" videosu kalıcı silinsin mi?`) && start(async () => { await deleteVideo(v.id); if (selected?.id === v.id) setSelected(null); })} title="Sil" type="button"><X className="size-4" /></button>
+            ) : null}
             {v.sent_count > 0 ? <span className="absolute right-2 top-2 inline-flex items-center gap-1 rounded-full bg-green-600 px-2 py-0.5 text-xs text-white"><CheckCircle2 className="size-3" />{v.sent_count} gönderim</span> : null}
           </div>
         ))}

@@ -3,9 +3,11 @@ import { PanelPageHeader } from "@/components/admin/panel-ui";
 import { AddAnimalTypeButton } from "@/components/kv/animal-type-form";
 import { AddDonorButton } from "@/components/kv/donor-form";
 import { AddGroupButton } from "@/components/kv/group-form";
+import { DeleteXButton } from "@/components/kv/delete-x-button";
 import { MarkSentButton } from "@/components/kv/mark-button";
 import { requireAdminUser } from "@/lib/admin/data";
 import { PANEL_ROUTE_ACCESS } from "@/lib/auth/panel-access";
+import { deleteDonor, deleteGroup } from "@/lib/kv/actions";
 import { listDonors, listGroups } from "@/lib/kv/db";
 import { listAnimalTypes } from "@/lib/kv/schema";
 
@@ -32,9 +34,10 @@ export default async function KvDonorsPage({ searchParams }: { searchParams: Pro
                     <td className="p-3">{g.members}/7</td>
                     <td className="p-3">{g.names || "—"}</td>
                     <td className="p-3 text-xs">{new Date(g.created_at).toLocaleString("tr-TR", { timeZone: "Europe/Istanbul" })}</td>
+                    {user.role === "admin" ? <td className="p-3"><DeleteXButton action={deleteGroup.bind(null, g.id)} confirmText={`${g.code} grubu ve içindeki ${g.members} bağışçı silinsin mi?`} label="Grubu sil" /></td> : null}
                   </tr>
                 ))}
-                {!groups.length ? <tr><td className="p-6 text-center text-[var(--admin-muted)]" colSpan={5}>Henüz grup yok.</td></tr> : null}
+                {!groups.length ? <tr><td className="p-6 text-center text-[var(--admin-muted)]" colSpan={6}>Henüz grup yok.</td></tr> : null}
               </tbody>
             </table>
           </div>
@@ -56,9 +59,10 @@ export default async function KvDonorsPage({ searchParams }: { searchParams: Pro
                     <td className="p-3 font-mono text-xs">{d.tc_no ? `*******${d.tc_no.slice(-4)}` : "—"}</td>
                     <td className="p-3">{d.quantity} × {d.animal_type}{Number(d.price_try) > 0 ? ` · ${Number(d.price_try).toLocaleString("tr-TR")} TL` : ""}</td>
                     <td className="p-3"><MarkSentButton donorId={d.id} marked={d.marked_sent} sent={d.send_count > 0} />{d.viewed ? <span className="ml-2 text-xs text-green-700">izlendi</span> : null}</td>
+                    {user.role === "admin" ? <td className="p-3"><DeleteXButton action={deleteDonor.bind(null, d.id)} confirmText={`${d.code} - ${d.full_name} silinsin mi?`} label="Bağışçıyı sil" /></td> : null}
                   </tr>
                 ))}
-                {!donors.length ? <tr><td className="p-8 text-center text-[var(--admin-muted)]" colSpan={7}>Kayıt yok. Sağ üstteki &quot;+ Bağışçı ekle&quot; ile başlayın.</td></tr> : null}
+                {!donors.length ? <tr><td className="p-8 text-center text-[var(--admin-muted)]" colSpan={8}>Kayıt yok. Sağ üstteki &quot;+ Bağışçı ekle&quot; ile başlayın.</td></tr> : null}
               </tbody>
             </table>
           </div>

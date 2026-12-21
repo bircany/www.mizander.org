@@ -1,9 +1,11 @@
 import Link from "next/link";
 
 import { ManagementShell } from "@/components/admin/management-shell";
+import { DeleteXButton } from "@/components/kv/delete-x-button";
 import { PanelPageHeader } from "@/components/admin/panel-ui";
 import { requireAdminUser } from "@/lib/admin/data";
 import { PANEL_ROUTE_ACCESS } from "@/lib/auth/panel-access";
+import { deleteContactMessage } from "@/lib/kv/actions";
 import { getPayloadClient } from "@/lib/payload";
 import { isMailConfigured, listInbox, readMail, type MailDetail, type MailSummary } from "@/lib/mail/inbox";
 
@@ -63,6 +65,7 @@ export default async function MailInboxPage({ searchParams }: { searchParams: Pr
                     <span className="block truncate text-sm text-[var(--admin-muted)]">{form.type === "student" ? `Talebe başvurusu · ${form.program ?? ""}` : form.subject}</span>
                   </span>
                   <span className="shrink-0 text-[11px] text-[var(--admin-muted)]">{shortDate(form.createdAt)}</span>
+                  {user.role === "admin" ? <DeleteXButton action={deleteContactMessage.bind(null, String(form.id))} confirmText={`${form.name} mesajı silinsin mi?`} label="Mesajı sil" /> : null}
                 </Link>
               </li>
             ))}

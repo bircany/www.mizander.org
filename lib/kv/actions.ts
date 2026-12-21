@@ -10,6 +10,7 @@ import { issueDonorVideoToken } from "@/lib/delivery/tokens";
 import { isValidTurkishIdentityNumber, normalizeTurkishIdentityNumber } from "@/lib/turkish-identity";
 import { ensureKvSchema } from "@/lib/kv/schema";
 import { findDonorByCode, findGroupMembers, type KvDonor } from "@/lib/kv/db";
+import { getPayloadClient } from "@/lib/payload";
 import { kvDeleteObject, kvVideoPath } from "@/lib/kv/storage";
 import { sendEvolutionText } from "@/lib/qurbani/evolution";
 
@@ -206,4 +207,26 @@ export async function deleteVideo(videoId: string) {
   if (row?.storage === "s3") await kvDeleteObject(row.stored_name).catch(() => undefined);
   else if (row) await unlink(kvVideoPath(row.stored_name)).catch(() => undefined);
   revalidatePath("/panel/kurban/galeri");
+}
+
+export async function deleteDonor(donorId: string) {
+  await requireAdminUser(["admin"]);
+  await deliveryQuery("delete from kv_sends where donor_id = $1", [donorId]);
+  await deliveryQuery("delete from kv_donors where id = $1", [donorId]);
+  revalidatePath("/panel/kurban/bagiscilar");
+}
+
+export async function deleteGroup(groupId: string) {
+  await requireAdminUser(["admin"]);
+  await deliveryQuery("delete from kv_sends where donor_id in (select id from kv_donors where group_id = $1)", [groupId]);
+  await deliveryQuery("delete from kv_donors where group_id = $1", [groupId]);
+  await deliveryQuery("delete from kv_groups where id = $1", [groupId]);
+  revalidatePath("/panel/kurban/bagiscilar");
+}
+
+export async function deleteContactMessage(id: string) {
+  await requireAdminUser(["admin"]);
+  const payload = await getPayloadClient();
+  await payload.delete({ collection: "contact-messages" as never, id, overrideAccess: true } as never);
+  revalidatePath("/panel/mesajlar");
 }
