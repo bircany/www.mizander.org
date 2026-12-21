@@ -138,7 +138,7 @@ export default function Footer() {
                   {addressLineTwo}
                 </p>
               </div>
-<div className="flex items-center gap-3">
+              <div className="flex items-center gap-3">
                 <span className="material-symbols-outlined text-[20px] text-primary/70">
                   mail
                 </span>
@@ -147,17 +147,6 @@ export default function Footer() {
                   className="transition-colors duration-200 hover:text-primary"
                 >
                   info@mizander.org
-                </a>
-              </div>
-              <div className="flex items-center gap-3">
-                <span className="material-symbols-outlined text-[20px] text-primary/70">
-                  mail
-                </span>
-                <a
-                  href="mailto:bagis@mizander.org"
-                  className="transition-colors duration-200 hover:text-primary"
-                >
-                  bagis@mizander.org
                 </a>
               </div>
               <div className="flex items-center gap-3">

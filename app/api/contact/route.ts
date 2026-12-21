@@ -113,7 +113,7 @@ export async function POST(request: NextRequest) {
       name,
       details,
       type === "student" ? "Talebe Ön Başvurusu" : "İletişim Formu",
-      contactContent.emails[0],
+      process.env.CONTACT_RECIPIENT || "info@mizander.org",
     );
     emailStatus = delivery.status === "sent" ? "sent" : "skipped";
     } catch (emailError) {

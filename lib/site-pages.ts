@@ -37,7 +37,7 @@ WhatsApp: 0552 402 67 38
 
 E-posta: info@mizander.org
 
-E-posta: bagis@mizander.org
+E-posta: info@mizander.org
 
 Çalışma Saatleri: Hafta içi 09:00 - 18:00
 
@@ -260,7 +260,7 @@ Bağış tamamlandıktan sonra, belirttiğiniz iletişim bilgilerine bağış bi
 Kişisel verileriniz KVKK Aydınlatma Metni ve Gizlilik Politikası'nda belirtilen şekilde işlenir.
 
 ## 11. İletişim
-Bağış ve destekle ilgili soru ve talepleriniz için: bagis@mizander.org · 0552 402 67 38 (hafta içi 09:00 - 18:00).
+Bağış ve destekle ilgili soru ve talepleriniz için: info@mizander.org · 0552 402 67 38 (hafta içi 09:00 - 18:00).
 
 Son güncelleme: 21 Aralık 2026.`,
   },
@@ -316,7 +316,7 @@ Son güncelleme: 21 Aralık 2026.`,
 
 ## 1. İptal Talebi Nasıl Yapılır?
 İptal ve iade talebinizi, sipariş numaranız ve bağışçı kodunuzla birlikte şu kanallardan iletebilirsiniz:
-• E-posta: bagis@mizander.org
+• E-posta: info@mizander.org
 • Telefon / WhatsApp: 0552 402 67 38 (hafta içi 09:00 - 18:00)
 Talepler en geç 3 iş günü içinde yanıtlanır.
 
@@ -343,7 +343,7 @@ Onaylanan iadeler, talebin kabulünden itibaren en geç on dört gün içinde ya
 ## 7. Şikâyet ve Uyuşmazlık
 Talebinizin sonucundan memnun kalmamanız hâlinde, Ticaret Bakanlığı tarafından her yıl belirlenen parasal sınırlar dâhilinde Tüketici Hakem Heyetlerine veya Tüketici Mahkemelerine başvurabilirsiniz.
 
-İletişim: Mizan İnsani Yardım Derneği (Mizan Yardımlaşma ve Dayanışma Derneği), Şehit Mehmet Efendi Bulvarı No:42, Elbistan / Kahramanmaraş, Türkiye. E-posta: bagis@mizander.org. Telefon: 0552 402 67 38.
+İletişim: Mizan İnsani Yardım Derneği (Mizan Yardımlaşma ve Dayanışma Derneği), Şehit Mehmet Efendi Bulvarı No:42, Elbistan / Kahramanmaraş, Türkiye. E-posta: info@mizander.org. Telefon: 0552 402 67 38.
 
 Son güncelleme: 21 Aralık 2026.`,
   },
