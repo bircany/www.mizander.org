@@ -18,7 +18,9 @@ export type EvolutionWebhookStatus = {
   message: string;
 };
 
-const deliveryWebhookUrl = `${(process.env.EVOLUTION_WEBHOOK_BASE_URL?.trim() || process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://www.mizander.org").replace(/\/$/, "")}/api/delivery/evolution/webhook`;
+function deliveryWebhookUrl() {
+  return `${(process.env.EVOLUTION_WEBHOOK_BASE_URL?.trim() || process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://www.mizander.org").replace(/\/$/, "")}/api/delivery/evolution/webhook`;
+}
 const deliveryWebhookEvents = [
   "SEND_MESSAGE",
   "MESSAGES_UPDATE",
@@ -271,7 +273,7 @@ export async function getEvolutionWebhookStatus(): Promise<EvolutionWebhookStatu
   if (!isEvolutionConfigured() || !secret) {
     return {
       configured: false,
-      url: deliveryWebhookUrl,
+      url: deliveryWebhookUrl(),
       events: [...deliveryWebhookEvents],
       message: !secret
         ? "DELIVERY_EVOLUTION_WEBHOOK_SECRET ortam değişkeni eksik."
@@ -291,11 +293,11 @@ export async function getEvolutionWebhookStatus(): Promise<EvolutionWebhookStatu
       : [];
     const configured =
       body.enabled === true &&
-      body.url === deliveryWebhookUrl &&
+      body.url === deliveryWebhookUrl() &&
       deliveryWebhookEvents.every((event) => events.includes(event));
     return {
       configured,
-      url: typeof body.url === "string" ? body.url : deliveryWebhookUrl,
+      url: typeof body.url === "string" ? body.url : deliveryWebhookUrl(),
       events,
       message: configured
         ? "Teslimat webhook'u etkin ve gerekli olayları dinliyor."
@@ -304,7 +306,7 @@ export async function getEvolutionWebhookStatus(): Promise<EvolutionWebhookStatu
   } catch (error) {
     return {
       configured: false,
-      url: deliveryWebhookUrl,
+      url: deliveryWebhookUrl(),
       events: [...deliveryWebhookEvents],
       message:
         error instanceof Error
@@ -331,7 +333,7 @@ export async function configureEvolutionDeliveryWebhook() {
         // request that the provider later ignores.
         webhook: {
           enabled: true,
-          url: deliveryWebhookUrl,
+          url: deliveryWebhookUrl(),
           events: [...deliveryWebhookEvents],
           headers: { "x-evolution-webhook-secret": secret },
           byEvents: false,
