@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { cn } from "@/lib/utils";
@@ -82,7 +83,9 @@ export function HomePage() {
     return () => clearInterval(timer);
   }, [slides.length]);
 
+  const router = useRouter();
   const [activeTab, setActiveTab] = useState(0);
+  const donationTabHrefs = ["/kurban", "/bagis?kategori=mescid", "/bagis?kategori=medrese", "/bagis?kategori=yetim", "/bagis?kategori=su-kuyusu", "/bagis?kategori=acil-yardim", "/bagis"];
   const [activeTestimonial, setActiveTestimonial] = useState(0);
   const [hoveredFeature, setHoveredFeature] = useState<number | null>(null);
   const donationTabs = ["qurbani", "temple_hindu", "school", "child_care", "water_drop", "emergency", "volunteer_activism"].map((icon, index) => ({
@@ -611,7 +614,10 @@ export function HomePage() {
             <QuickDonationCarousel
               categories={donationTabs}
               activeIndex={activeTab}
-              onSelect={setActiveTab}
+              onSelect={(index) => {
+                setActiveTab(index);
+                router.push(donationTabHrefs[index] ?? "/bagis");
+              }}
             />
           </div>
         </div>

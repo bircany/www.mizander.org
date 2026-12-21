@@ -201,35 +201,6 @@ export default function Footer() {
               {t("footer.securePayment")}
             </p>
           </div>
-          <div className="flex items-center gap-3">
-            <span className="inline-flex h-8 items-center rounded-md border border-gray-200 bg-white px-3">
-              <Image
-                src="/images/payments/visa.svg"
-                alt="Visa"
-                width={120}
-                height={39}
-                className="h-4 w-auto object-contain"
-              />
-            </span>
-            <span className="inline-flex h-8 items-center rounded-md border border-gray-200 bg-white px-2.5">
-              <Image
-                src="/images/payments/mastercard.svg"
-                alt="Mastercard"
-                width={120}
-                height={34}
-                className="h-5 w-auto object-contain"
-              />
-            </span>
-            <span className="inline-flex h-8 items-center rounded-md border border-gray-200 bg-white px-2.5">
-              <Image
-                src="/images/payments/iyzico-ile-ode.svg"
-                alt={t("footer.iyzicoAlt")}
-                width={144}
-                height={36}
-                className="h-5 w-auto object-contain"
-              />
-            </span>
-          </div>
         </div>
       </div>
     </footer>

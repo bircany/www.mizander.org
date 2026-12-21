@@ -6,21 +6,16 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/lib/language-context";
-import { useCart } from "@/lib/cart-context";
-import { useCurrency } from "@/lib/currency-context";
 import { SUPPORT_PHONE_DISPLAY, SUPPORT_PHONE_E164 } from "@/lib/contact";
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [openDropdown, setOpenDropdown] = useState<"lang" | "currency" | null>(null);
+  const [openDropdown, setOpenDropdown] = useState<"lang" | null>(null);
   const { locale, setLocale, t } = useLanguage();
-  const { items } = useCart();
-  const { currency, setCurrency } = useCurrency();
   const pathname = usePathname();
   const dropdownRef = useRef<HTMLDivElement>(null);
 
-  const cartCount = items.reduce((sum, item) => sum + item.quantity, 0);
   const navLinks = [
     { href: "/hakkimizda", label: t("common.about") },
     { href: "/bagis", label: t("navigation.donationAreas") },
@@ -80,11 +75,6 @@ export default function Header() {
               <span className="material-symbols-outlined text-[15px] text-primary/70">phone</span>
               <span className="hidden sm:inline tracking-wide">{SUPPORT_PHONE_DISPLAY}</span>
             </a>
-            <span className="hidden sm:inline text-outline-variant/30">|</span>
-            <button className="hidden sm:flex items-center gap-1.5 hover:text-primary transition-colors">
-              <span className="material-symbols-outlined text-[15px] text-primary/70">share</span>
-              <span className="tracking-wide">{t("navigation.follow")}</span>
-            </button>
           </div>
 
           {/* Right: Lang + Currency */}
@@ -128,44 +118,6 @@ export default function Header() {
               )}
             </div>
 
-            <span className="hidden sm:inline text-outline-variant/30">|</span>
-
-            {/* Currency */}
-            <div className="relative">
-              <button
-                onClick={() => setOpenDropdown(openDropdown === "currency" ? null : "currency")}
-                className="flex items-center gap-1 hover:text-primary transition-all py-1 px-2 rounded-md hover:bg-black/5"
-              >
-                <span className="material-symbols-outlined text-[16px] text-primary/70">payments</span>
-                <span className="font-semibold uppercase tracking-wider text-[12px]">{currency}</span>
-                <span
-                  className="material-symbols-outlined text-[13px] transition-transform duration-200"
-                  style={{ transform: openDropdown === "currency" ? "rotate(180deg)" : "none" }}
-                >
-                  keyboard_arrow_down
-                </span>
-              </button>
-              {openDropdown === "currency" && (
-                <div className="absolute right-0 mt-2 w-36 bg-white rounded-xl shadow-lg border border-outline-variant/20 py-1.5 z-[70] animate-fade-in-up">
-                  {(["TRY", "USD", "EUR"] as const).map((curr) => (
-                    <button
-                      key={curr}
-                      onClick={() => {
-                        setCurrency(curr);
-                        setOpenDropdown(null);
-                      }}
-                      className={cn(
-                        "w-full text-left px-4 py-2 text-label-sm flex items-center justify-between hover:bg-primary/5 hover:text-primary transition-colors",
-                        currency === curr ? "text-primary font-bold bg-primary/5" : "text-on-surface-variant"
-                      )}
-                    >
-                      <span>{curr === "TRY" ? "TRY (₺)" : curr === "USD" ? "USD ($)" : "EUR (€)"}</span>
-                      {currency === curr && <span className="material-symbols-outlined text-[16px]">check</span>}
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
           </div>
         </div>
       </div>
@@ -211,34 +163,6 @@ export default function Header() {
 
           {/* Right Actions */}
           <div className="flex items-center gap-1 sm:gap-2">
-            {/* Search */}
-            <button
-              className={cn(
-                "p-2.5 rounded-full transition-all duration-200",
-                "text-on-surface-variant/70 hover:text-primary hover:bg-primary/5"
-              )}
-              aria-label="Search"
-            >
-              <span className="material-symbols-outlined text-[20px]">search</span>
-            </button>
-
-            {/* Cart */}
-            <Link
-              href="/bagis"
-              className={cn(
-                "p-2.5 rounded-full transition-all duration-200 relative",
-                "text-on-surface-variant/70 hover:text-primary hover:bg-primary/5"
-              )}
-              aria-label="Cart"
-            >
-              <span className="material-symbols-outlined text-[20px]">shopping_basket</span>
-              {cartCount > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 bg-primary text-white text-[10px] font-bold min-w-[18px] h-[18px] flex items-center justify-center rounded-full shadow-sm px-1">
-                  {cartCount}
-                </span>
-              )}
-            </Link>
-
             {/* CTA Button */}
             <Link
               href="/bagis"
@@ -346,26 +270,6 @@ export default function Header() {
                         )}
                       >
                         {lang}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-                <span className="text-outline-variant/30">|</span>
-                <div className="flex items-center gap-2">
-                  <span className="material-symbols-outlined text-[16px] text-primary/70">payments</span>
-                  <div className="flex gap-1">
-                    {(["TRY", "USD", "EUR"] as const).map((curr) => (
-                      <button
-                        key={curr}
-                        onClick={() => setCurrency(curr)}
-                        className={cn(
-                          "px-2.5 py-1 rounded-md text-[12px] font-semibold transition-all",
-                          currency === curr
-                            ? "bg-primary text-white"
-                            : "text-on-surface-variant/70 hover:bg-surface-container"
-                        )}
-                      >
-                        {curr}
                       </button>
                     ))}
                   </div>

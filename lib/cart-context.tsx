@@ -11,6 +11,8 @@ interface CartContextType {
   updateTitles: (titles: Record<string, string>) => void
   clearCart: () => void
   totalAmount: number
+  drawerOpen: boolean
+  setDrawerOpen: (open: boolean) => void
 }
 
 const CartContext = createContext<CartContextType | undefined>(undefined)
@@ -38,6 +40,7 @@ function saveCartToStorage(items: CartItem[]) {
 export function CartProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([])
   const [storageLoaded, setStorageLoaded] = useState(false)
+  const [drawerOpen, setDrawerOpen] = useState(false)
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
@@ -52,6 +55,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   }, [items, storageLoaded])
 
   const addItem = useCallback((newItem: CartItem) => {
+    setDrawerOpen(true)
     setItems((prev) => {
       const existing = prev.find((item) => item.campaignId === newItem.campaignId)
       if (existing) {
@@ -108,7 +112,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   return (
     <CartContext.Provider
-      value={{ items, addItem, removeItem, updateQuantity, updateTitles, clearCart, totalAmount }}
+      value={{ items, addItem, removeItem, updateQuantity, updateTitles, clearCart, totalAmount, drawerOpen, setDrawerOpen }}
     >
       {children}
     </CartContext.Provider>

@@ -19,8 +19,19 @@ function panelLoginRedirect(request: NextRequest) {
  * Proxy yalnızca oturum çerezinin varlığını kontrol eder. Kullanıcının aktifliği ve
  * sayfa bazındaki rolü, her istekte server component/API katmanında doğrulanır.
  */
+const CANONICAL_ORIGIN = "https://mizander.org";
+const REDIRECT_HOSTS = new Set(["yeni.mizander.org", "www.mizander.org", "mizander.com.tr", "www.mizander.com.tr"]);
+
 export function proxy(request: NextRequest) {
+  const host = (request.headers.get("host") ?? "").split(":")[0].toLowerCase();
+  if (REDIRECT_HOSTS.has(host)) {
+    return NextResponse.redirect(`${CANONICAL_ORIGIN}${request.nextUrl.pathname}${request.nextUrl.search}`, 308);
+  }
+
   const { pathname } = request.nextUrl;
+  if (!pathname.startsWith("/panel") && !pathname.startsWith("/yonetim") && !pathname.startsWith("/api/")) {
+    return NextResponse.next();
+  }
   if (pathname.startsWith("/api/")) {
     if (requiresSameOrigin(pathname, request.method) && !hasSameOrigin(request)) {
       return NextResponse.json({ error: "İstek kaynağı doğrulanamadı." }, { status: 403 });
@@ -42,5 +53,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/panel/:path*", "/yonetim/:path*", "/api/delivery/:path*", "/api/donations/eft-review/:path*", "/api/donations/eft/:path*"],
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|.*\\.(?:png|jpg|jpeg|svg|webp|ico|mp4|txt|xml)$).*)"],
 };

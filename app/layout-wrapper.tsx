@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 
 import Footer from "@/components/layout/Footer";
+import CartDrawer from "@/components/layout/cart-drawer";
 import Header from "@/components/layout/Header";
 import MobileBottomNav from "@/components/layout/MobileBottomNav";
 import { CartProvider } from "@/lib/cart-context";
@@ -31,6 +32,7 @@ export default function LayoutWrapper({
           <main className={standalone ? "min-h-screen" : "pb-24 md:pb-0"}>{children}</main>
           {!standalone ? <Footer /> : null}
           {!standalone ? <MobileBottomNav /> : null}
+          {!standalone ? <CartDrawer /> : null}
         </CurrencyProvider>
       </CartProvider>
     </LanguageProvider>

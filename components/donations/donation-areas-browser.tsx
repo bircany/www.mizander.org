@@ -74,6 +74,13 @@ export function DonationAreasBrowser({ areas, categories, locale }: Props) {
   const formatPrice = (amount: number) => formatCurrency(amount, items[0]?.currency || "TRY");
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [notice, setNotice] = useState<string | null>(null);
+  useEffect(() => {
+    const wanted = new URLSearchParams(window.location.search).get("kategori");
+    if (!wanted || !categories.some((category) => category.id === wanted)) return;
+    const timer = window.setTimeout(() => setSelectedCategory(wanted), 0);
+    return () => window.clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const direction = locale === "ar" ? "rtl" : "ltr";
   const localizedCategories = categories.map((category) => category.id === "all" ? { ...category, label: text.all } : category);
 

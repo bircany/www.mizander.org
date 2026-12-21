@@ -266,7 +266,7 @@
     "organization": "Mizan İnsani Yardım Derneği",
     "motto": "İyilikte Mizan",
     "ssl": "256-bit SSL ile Güvenli Bağlantı",
-    "securePayment": "Ödemeleriniz PCI DSS uyumlu iyzico altyapısı ile güvenle gerçekleştirilir.",
+    "securePayment": "Bağışlarınız şifreli ve güvenli bağlantı üzerinden alınır.",
     "iyzicoAlt": "iyzico ile Öde"
   }
 }

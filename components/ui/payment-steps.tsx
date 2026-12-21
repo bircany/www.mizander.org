@@ -3,7 +3,7 @@ import { CreditCard, MapPin, UserRound } from "lucide-react";
 const steps = [
   { description: "Bağışçı bilgileri", icon: UserRound, title: "Bilgiler" },
   { description: "Adres ve onaylar", icon: MapPin, title: "Adres" },
-  { description: "Güvenli iyzico formu", icon: CreditCard, title: "Ödeme" },
+  { description: "Güvenli ödeme", icon: CreditCard, title: "Ödeme" },
 ];
 
 export function PaymentSteps() {

@@ -540,13 +540,6 @@ export function QurbaniCheckoutForm({
               <p className="mt-2 text-sm text-on-surface-variant">
                 {text.secure}
               </p>
-              <Image
-                alt="iyzico ile öde"
-                className="mt-4 h-9 w-auto"
-                height={36}
-                src="/images/payments/iyzico-ile-ode.svg"
-                width={144}
-              />
             </div>
             <div className="mt-5 space-y-4 rounded-2xl bg-surface p-5">
               <label className="flex gap-3 text-sm">
