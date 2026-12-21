@@ -140,7 +140,23 @@ async function readConnectionStatus(): Promise<EvolutionConnectionStatus> {
   );
   const instance = nestedRecord(status.instance);
   const state = connectionState(instance?.state ?? status.state);
-  const owner = instance?.owner ?? status.owner;
+  let owner: unknown = instance?.owner ?? status.owner;
+
+  // Evolution v2 connectionState does not return the number; ask the instance list.
+  if (state === "connected" && !(typeof owner === "string" && owner)) {
+    try {
+      const listed = await evolutionRequest(
+        `/instance/fetchInstances?instanceName=${encodeURIComponent(current.instanceName)}`,
+      );
+      const first: JsonRecord | undefined = Array.isArray(listed)
+        ? (listed[0] as JsonRecord | undefined)
+        : (listed as JsonRecord);
+      const jid = first?.ownerJid ?? nestedRecord(first?.instance)?.owner;
+      if (typeof jid === "string" && jid) owner = jid.split("@")[0];
+    } catch {
+      // The number is cosmetic; sending does not depend on it.
+    }
+  }
 
   return {
     state,
