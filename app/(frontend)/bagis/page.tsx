@@ -1,3 +1,5 @@
+import { SeoJsonLd } from "@/components/seo-json-ld";
+import { withSeo } from "@/lib/seo";
 import type { Metadata } from "next";
 
 import { DonationAreasBrowser } from "@/components/donations/donation-areas-browser";
@@ -14,13 +16,22 @@ const metadataByLocale = {
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getPublicLocale();
-  return metadataByLocale[locale];
+  return withSeo("/bagis", metadataByLocale[locale]);
 }
 
-export default async function BagisPage() {
+async function BagisPage() {
   const locale = await getPublicLocale();
   const areas = await getOpenDonationAreas(locale);
   const categories = buildDonationAreaCategories(areas, locale);
 
   return <DonationAreasBrowser areas={areas} categories={categories} locale={locale} />;
+}
+
+export default async function SeoPageWrapper(...args: Parameters<typeof BagisPage>) {
+  return (
+    <>
+      <SeoJsonLd path="/bagis" />
+      {await BagisPage(...args)}
+    </>
+  );
 }

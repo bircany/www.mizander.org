@@ -19,7 +19,7 @@ type Props = {
 export function DonationAreaDetail({ area, locale }: Props) {
   const { items, addItem, clearCart, updateTitles } = useCart();
   const { formatPrice } = useCurrency();
-  const [selectedAmount, setSelectedAmount] = useState<number | null>(null);
+  const [selectedAmount, setSelectedAmount] = useState<number | null>(area.pricingModel === "free" ? (area.suggestedAmounts[1] ?? area.suggestedAmounts[0] ?? null) : null);
   const [customAmount, setCustomAmount] = useState("");
   const [quantity, setQuantity] = useState(1);
   const [notice, setNotice] = useState<string | null>(null);
@@ -218,11 +218,12 @@ export function DonationAreaDetail({ area, locale }: Props) {
               {notice ? <p className="mt-4 rounded-2xl bg-[rgb(166_215_178_/_18%)] px-4 py-3 text-sm text-[var(--admin-primary)]">{notice}</p> : null}
 
               <button
-                className="admin-action-button mt-6 w-full justify-center"
+                className="mt-6 inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl bg-secondary px-6 text-lg font-bold text-white shadow-md transition hover:-translate-y-0.5 hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-50"
                 disabled={!donationAmount || !area.isDonationOpen}
                 onClick={addDonation}
                 type="button"
               >
+                <span className="material-symbols-outlined">volunteer_activism</span>
                 {area.isDonationOpen ? "Sepete ekle" : "Bağış kapalı"}
               </button>
             </div>

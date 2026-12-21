@@ -6,6 +6,7 @@ import { commitTransaction, createLocalReq, initTransaction, killTransaction } f
 import { requireAdminUser } from "@/lib/admin/data";
 import { PANEL_ROUTE_ACCESS } from "@/lib/auth/panel-access";
 import { calculateReadTime, EDITORIAL_LOCALES, newsBlockText, normalizeNewsBlocks, normalizeTags, slugifyEditorial, type LocalizedNewsInput } from "@/lib/editorial";
+import { deliveryQuery } from "@/lib/delivery/db";
 import { getPayloadClient } from "@/lib/payload";
 import { getSupabaseServiceClient } from "@/lib/supabase-server";
 
@@ -110,7 +111,16 @@ async function saveLocalizedCategory(collection: "categories" | "news-categories
 export async function saveDonationCategory(_: EditorialActionState, formData: FormData): Promise<EditorialActionState> {
   const user = await requireAdminUser(PANEL_ROUTE_ACCESS.contentCategories);
   try {
-    await saveLocalizedCategory("categories", parseJson<CategoryInput>(formData, "payload"), await getPayloadClient(), user);
+    const input = parseJson<CategoryInput>(formData, "payload");
+    const payloadClient = await getPayloadClient();
+    try {
+      await saveLocalizedCategory("categories", input, payloadClient, user);
+    } catch (firstError) {
+      if (input.id) throw firstError;
+      // Kimlik sayacı elle eklenen kayıtların gerisinde kalmış olabilir: sayacı düzeltip bir kez daha dene.
+      await deliveryQuery(`select setval(pg_get_serial_sequence('categories','id'), coalesce((select max(id) from categories), 1))`);
+      await saveLocalizedCategory("categories", input, payloadClient, user);
+    }
     revalidatePath("/panel/icerik/kategoriler");
     revalidatePath("/panel/icerik/bagis-alanlari");
     revalidatePath("/bagis");

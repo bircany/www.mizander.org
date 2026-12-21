@@ -8,6 +8,6 @@ export default function robots(): MetadataRoute.Robots {
         allow: "/",
       },
     ],
-    sitemap: "https://www.mizandernegi.org/sitemap.xml",
+    sitemap: "https://mizander.org/sitemap.xml",
   };
 }

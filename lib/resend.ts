@@ -1,8 +1,9 @@
+import nodemailer from "nodemailer";
 import { Resend as ResendClient } from "resend";
 
-const FROM_EMAIL = process.env.FROM_EMAIL || "noreply@mizandernegi.org";
+const FROM_EMAIL = process.env.FROM_EMAIL || "noreply@mizander.org";
 const ADMIN_EMAIL =
-  process.env.CONTACT_NOTIFICATION_EMAIL || "info@mizandernegi.org";
+  process.env.CONTACT_NOTIFICATION_EMAIL || "info@mizander.org";
 
 function getClient() {
   const apiKey = process.env.RESEND_API_KEY;
@@ -28,6 +29,28 @@ function escapeHtml(value: string) {
 }
 
 async function sendEmail(input: Parameters<ResendClient["emails"]["send"]>[0]): Promise<DeliveryResult> {
+  const smtpUser = process.env.MAIL_IMAP_USER?.trim();
+  const smtpPass = process.env.MAIL_IMAP_PASSWORD;
+  if (smtpUser && smtpPass) {
+    const transport = nodemailer.createTransport({
+      host: process.env.MAIL_SMTP_HOST?.trim() || process.env.MAIL_IMAP_HOST?.trim() || "mail.softartstudios.com",
+      port: Number(process.env.MAIL_SMTP_PORT || 465),
+      secure: Number(process.env.MAIL_SMTP_PORT || 465) === 465,
+      auth: { user: smtpUser, pass: smtpPass },
+      connectionTimeout: 15_000,
+      socketTimeout: 20_000,
+    });
+    const to = Array.isArray(input.to) ? input.to.join(", ") : input.to;
+    const info = await transport.sendMail({
+      from: `Mizan Derneği <${smtpUser}>`,
+      to,
+      replyTo: typeof input.replyTo === "string" ? input.replyTo : undefined,
+      subject: input.subject,
+      html: typeof input.html === "string" ? input.html : undefined,
+      text: typeof input.text === "string" ? input.text : undefined,
+    });
+    return { status: "sent", messageId: info.messageId };
+  }
   const resend = getClient();
   if (!resend) {
     return { status: "skipped", reason: "RESEND_API_KEY yapılandırılmamış." };

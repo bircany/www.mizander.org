@@ -4,11 +4,12 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "../globals.css";
 import LayoutWrapper from "../layout-wrapper";
+import { withSeo } from "@/lib/seo";
 import { getSiteTextOverrides } from "@/lib/site-texts";
 
 const inter = Inter({ subsets: ["latin", "latin-ext"] });
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: "Mizan Derneği | İyilikte Mizan",
   description:
     "Elbistan merkezli Mizan İnsani Yardım Derneği - Dünyanın dört bir yanındaki mazlumlara denge ve umut olmak için yola çıktık.",
@@ -25,6 +26,10 @@ export const metadata: Metadata = {
     siteName: "Mizan Derneği",
   },
 };
+
+export async function generateMetadata(): Promise<Metadata> {
+  return withSeo("/", baseMetadata);
+}
 
 export default async function RootLayout({
   children,

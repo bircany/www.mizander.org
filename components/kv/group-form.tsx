@@ -7,7 +7,7 @@ import { createGroup, type KvState } from "@/lib/kv/actions";
 
 const field = "mt-1 w-full rounded-xl border border-[var(--admin-border)] bg-white px-3 py-2.5 text-base";
 
-export function AddGroupButton() {
+export function AddGroupButton({ animalTypes }: { animalTypes: string[] }) {
   const [open, setOpen] = useState(false);
   const [rows, setRows] = useState(2);
   const [state, action, pending] = useActionState<KvState, FormData>(createGroup, { ok: false, message: "" });
@@ -32,7 +32,7 @@ export function AddGroupButton() {
               <button aria-label="Kapat" onClick={() => { setOpen(false); if (state.ok) { setRows(2); setFormKey((k) => k + 1); } }} type="button"><X className="size-6" /></button>
             </div>
             <label className="block text-sm font-medium">Kurban türü
-              <select className={field} name="animal_type"><option>Büyükbaş</option><option>Küçükbaş</option><option>Koç</option><option>Adak</option><option>Akika</option></select>
+              <select className={field} name="animal_type">{animalTypes.map((t) => <option key={t}>{t}</option>)}</select>
             </label>
             <div className="space-y-3">
               {Array.from({ length: rows }, (_, i) => i + 1).map((n) => (

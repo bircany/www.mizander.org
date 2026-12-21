@@ -3,6 +3,7 @@
 import { DonationCategoryIcon } from "@/components/icons/donation-category-icon";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 
 import { useCart } from "@/lib/cart-context";
@@ -50,10 +51,11 @@ function campaignDefaultAmount(area: DonationArea) {
 
 function AreaCard({ area, locale, onDonate }: { area: DonationArea; locale: AppLocale; onDonate: (amount: number) => void }) {
   const text = labels[locale];
+  const router = useRouter();
   const defaultAmount = campaignDefaultAmount(area);
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-[24px] border border-outline-variant/20 bg-white shadow-[0_8px_24px_rgba(28,42,30,.07)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_34px_rgba(28,42,30,.13)]">
+    <article onClick={() => router.push(`/bagis/${area.slug}`)} className="cursor-pointer group flex h-full flex-col overflow-hidden rounded-[24px] border border-outline-variant/20 bg-white shadow-[0_8px_24px_rgba(28,42,30,.07)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_34px_rgba(28,42,30,.13)]">
       <div className="relative aspect-[4/3] overflow-hidden"><CoverImage area={area} />
         <div className="absolute left-3 top-3 flex max-w-[calc(100%-1.5rem)] gap-2">
           {area.category ? <span className="inline-flex min-w-0 items-center gap-1.5 rounded-full bg-white/90 px-3 py-1.5 text-xs font-semibold text-primary shadow-sm backdrop-blur"><DonationCategoryIcon name={area.category.icon || "volunteer_activism"} className="text-[15px]" /><span className="truncate">{area.category.name}</span></span> : null}
@@ -61,8 +63,8 @@ function AreaCard({ area, locale, onDonate }: { area: DonationArea; locale: AppL
       </div>
       <div className="flex flex-1 flex-col p-5">
         <div className="min-w-0"><h2 className="line-clamp-2 text-xl font-semibold leading-snug text-on-surface">{area.title}</h2><p className="mt-2 line-clamp-2 text-sm leading-6 text-on-surface-variant/70">{area.excerpt}</p></div>
-        {area.pricingModel === "fixed" ? <p className="mt-5 rounded-xl bg-surface-container-low px-3 py-2 text-sm font-semibold text-on-surface">{formatCurrency(defaultAmount, area.currency)} / {area.unitLabel || "adet"}</p> : <div className="mt-5 grid grid-cols-3 gap-2">{area.suggestedAmounts.slice(0, 3).map((amount) => <button className="rounded-xl border border-outline-variant/30 bg-surface-container-low px-2 py-2 text-xs font-semibold text-on-surface transition hover:border-secondary hover:bg-secondary/10 hover:text-secondary" key={amount} onClick={() => onDonate(amount)} type="button">{formatCurrency(amount, area.currency)}</button>)}</div>}
-        <div className="mt-4 grid grid-cols-[1fr_auto] gap-2"><button className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-secondary px-4 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-secondary/90 hover:shadow-lg" disabled={!area.isDonationOpen} onClick={() => onDonate(defaultAmount)} type="button"><span className="material-symbols-outlined text-[18px]">volunteer_activism</span>{area.isDonationOpen ? text.add : text.closed}</button><Link aria-label={`${area.title}: ${text.detail}`} className="inline-flex min-h-11 items-center justify-center rounded-xl border border-outline-variant/35 px-3 text-sm font-semibold text-on-surface transition hover:border-primary hover:text-primary" href={`/bagis/${area.slug}`}><span className="material-symbols-outlined text-[20px]">arrow_forward</span></Link></div>
+        {area.pricingModel === "fixed" ? <p className="mt-5 rounded-xl bg-surface-container-low px-3 py-2 text-sm font-semibold text-on-surface">{formatCurrency(defaultAmount, area.currency)} / {area.unitLabel || "adet"}</p> : <div className="mt-5 grid grid-cols-3 gap-2" onClick={(event) => event.stopPropagation()}>{area.suggestedAmounts.slice(0, 3).map((amount) => <button className="rounded-xl border border-outline-variant/30 bg-surface-container-low px-2 py-2 text-xs font-semibold text-on-surface transition hover:border-secondary hover:bg-secondary/10 hover:text-secondary" key={amount} onClick={() => onDonate(amount)} type="button">{formatCurrency(amount, area.currency)}</button>)}</div>}
+        <div className="mt-4 grid grid-cols-[1fr_auto] gap-2" onClick={(event) => event.stopPropagation()}><button className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-secondary px-4 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-secondary/90 hover:shadow-lg" disabled={!area.isDonationOpen} onClick={() => onDonate(defaultAmount)} type="button"><span className="material-symbols-outlined text-[18px]">volunteer_activism</span>{area.isDonationOpen ? text.add : text.closed}</button><Link aria-label={`${area.title}: ${text.detail}`} className="inline-flex min-h-11 items-center justify-center rounded-xl border border-outline-variant/35 px-3 text-sm font-semibold text-on-surface transition hover:border-primary hover:text-primary" href={`/bagis/${area.slug}`}><span className="material-symbols-outlined text-[20px]">arrow_forward</span></Link></div>
       </div>
     </article>
   );
@@ -74,6 +76,13 @@ export function DonationAreasBrowser({ areas, categories, locale }: Props) {
   const formatPrice = (amount: number) => formatCurrency(amount, items[0]?.currency || "TRY");
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [notice, setNotice] = useState<string | null>(null);
+  useEffect(() => {
+    const wanted = new URLSearchParams(window.location.search).get("kategori");
+    if (!wanted || !categories.some((category) => category.id === wanted)) return;
+    const timer = window.setTimeout(() => setSelectedCategory(wanted), 0);
+    return () => window.clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const direction = locale === "ar" ? "rtl" : "ltr";
   const localizedCategories = categories.map((category) => category.id === "all" ? { ...category, label: text.all } : category);
 

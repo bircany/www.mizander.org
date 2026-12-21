@@ -41,6 +41,16 @@ export type DonationArea = {
   participantRequired: boolean;
 };
 
+function fallbackCoverFor(categoryName: string) {
+  const name = categoryName.toLocaleLowerCase("tr");
+  if (name.includes("mescid")) return "/images/home/hero-mizan-mescidi.png";
+  if (name.includes("medrese")) return "/images/home/medrese-egitimi.webp";
+  if (name.includes("yetim")) return "/images/home/surekli-asevi.webp";
+  if (name.includes("kurban")) return "/images/home/hero-qurbani.jpeg";
+  if (name.includes("su")) return "/images/home/sosyal-yardim.webp";
+  return "/images/home/hero-community-meal.png";
+}
+
 function localizedText(value: unknown, locale: AppLocale) {
   if (typeof value === "string") {
     let decoded: unknown = value;
@@ -204,7 +214,8 @@ function toDonationArea(document: Record<string, unknown>, locale: AppLocale, po
   if (!title.trim()) return null;
   const image = extractCampaignCover(coverImagePath, coverImageAlt, title)
     ?? extractImage(document.image, title)
-    ?? (videoShareGroup ? { alt: title, src: "/images/donations/kurban-dagitimi.png" } : null);
+    ?? (videoShareGroup ? { alt: title, src: "/images/donations/kurban-dagitimi.png" } : null)
+    ?? { alt: title, src: fallbackCoverFor(categoryName) };
   const progress = targetAmount > 0 ? Math.min(100, Math.round((collectedAmount / targetAmount) * 100)) : 0;
   const pricingModel = source.pricingModel === "fixed" ? "fixed" : "free";
   const unitPrice = pricingModel === "fixed" ? numberValue(source.unitPrice) : null;
