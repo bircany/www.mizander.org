@@ -5,6 +5,8 @@ import { getPublishedNews } from "@/lib/public/news";
 import { getPublishedPages } from "@/lib/public/pages";
 import { isManagedSitePageSlug } from "@/lib/site-pages";
 
+export const revalidate = 3600;
+
 const baseUrl = "https://mizander.org";
 
 const staticRoutes = [
