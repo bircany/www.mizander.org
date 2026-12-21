@@ -625,10 +625,8 @@ export function HomePage() {
             <QuickDonationCarousel
               categories={donationTabs}
               activeIndex={activeTab}
-              onSelect={(index) => {
-                setActiveTab(index);
-                goToCategory(index);
-              }}
+              onSelect={setActiveTab}
+              onActivate={goToCategory}
             />
           </div>
 

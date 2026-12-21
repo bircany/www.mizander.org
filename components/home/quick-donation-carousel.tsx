@@ -13,12 +13,14 @@ interface QuickDonationCarouselProps {
   categories: Category[];
   activeIndex: number;
   onSelect: (index: number) => void;
+  onActivate?: (index: number) => void;
 }
 
 export default function QuickDonationCarousel({
   categories,
   activeIndex,
   onSelect,
+  onActivate,
 }: QuickDonationCarouselProps) {
   const [emblaRef, emblaApi] = useEmblaCarousel({
     align: "center",
@@ -49,8 +51,9 @@ export default function QuickDonationCarousel({
     (index: number) => {
       if (!emblaApi) return;
       emblaApi.scrollTo(index);
+      onActivate?.(index);
     },
-    [emblaApi]
+    [emblaApi, onActivate]
   );
 
   return (
@@ -67,7 +70,7 @@ export default function QuickDonationCarousel({
                   : "border-[#e7ebe6] bg-white text-on-surface-variant shadow-sm active:scale-[0.98]"
               }`}
               key={category.label}
-              onClick={() => onSelect(index)}
+              onClick={() => { onSelect(index); onActivate?.(index); }}
               type="button"
             >
               <span
