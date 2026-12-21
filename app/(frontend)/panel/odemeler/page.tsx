@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { PaymentDetailButton } from "@/components/admin/payment-detail-button";
 import { EftReviewActions } from "@/components/admin/eft-review-actions";
 import { ManagementShell } from "@/components/admin/management-shell";
 import { PanelCard, PanelPageHeader, StatusBadge } from "@/components/admin/panel-ui";
@@ -64,7 +65,7 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Pro
             <tbody>
               {rows.map((d) => (
                 <tr className="border-t border-[var(--admin-border)]" key={d.id}>
-                  <td className="p-3"><p className="font-medium">{d.donorName}</p><p className="text-xs text-[var(--admin-muted)]">{d.phone}</p></td>
+                  <td className="p-3"><PaymentDetailButton donation={d} /><p className="text-xs text-[var(--admin-muted)]">{d.phone}</p></td>
                   <td className="p-3">{d.campaign}</td>
                   <td className="p-3 font-semibold">{formatCurrency(d.amount, d.currency)}</td>
                   <td className="p-3"><StatusBadge status={d.status} /></td>
