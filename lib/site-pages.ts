@@ -98,7 +98,7 @@ Veri sorumlusu, Mizan İnsani Yardım Derneği (Mizan Yardımlaşma ve Dayanış
 • İşlem güvenliği bilgileri: IP adresi, oturum ve erişim kayıtları, cihaz ve tarayıcı bilgisi.
 • Görsel ve işitsel kayıtlar: kurban kesim sürecine ilişkin, bağışçıya özel olarak sunulan video kayıtları.
 • Talep ve şikâyet bilgileri: iletişim formu, e-posta ve telefon yoluyla ilettiğiniz mesajlar.
-Kart numarası ve güvenlik kodu (CVV) Dernek sistemlerinde işlenmez ve saklanmaz; kartlı ödeme, lisanslı ödeme kuruluşu iyzico'nun güvenli ödeme altyapısında gerçekleşir.
+Kart numarası ve güvenlik kodu (CVV) Dernek sistemlerinde işlenmez ve saklanmaz; kartlı ödeme, lisanslı ödeme kuruluşunun güvenli ödeme altyapısında gerçekleşir.
 
 ## 3. İşleme Amaçları
 Kişisel verileriniz; bağış ve kurban hizmetinin kurulması ve ifası, vekâlet sürecinin yürütülmesi, ödeme ve muhasebe işlemlerinin yapılması, kurban kapasitesinin planlanması, kesim ve dağıtım faaliyetinin kayıt altına alınması, kesim videosunun size özel ve güvenli biçimde iletilmesi, taleplerinizin sonuçlandırılması, bilgi güvenliğinin sağlanması ve yasal yükümlülüklerin yerine getirilmesi amaçlarıyla işlenir.
@@ -108,7 +108,7 @@ Verileriniz KVKK m.5/2 kapsamında; (c) bir sözleşmenin kurulması veya ifası
 
 ## 5. Kişisel Verilerin Aktarılması
 Verileriniz, yukarıdaki amaçlarla sınırlı olarak ve KVKK m.8 ile m.9 hükümlerine uygun biçimde şu alıcı gruplarına aktarılabilir:
-• Ödeme hizmet sağlayıcısı (iyzico) ve bankalar,
+• Lisanslı ödeme hizmet sağlayıcısı ve bankalar,
 • Barındırma, veri tabanı, nesne depolama, e-posta ve mesajlaşma altyapısı sağlayan hizmet sağlayıcılar,
 • Kurban kesim ve dağıtım organizasyonunu yürüten saha ekipleri ve iş ortakları (yalnızca hizmetin gerektirdiği ölçüde),
 • Yetkili kamu kurum ve kuruluşları ile yargı mercileri (mevzuatın gerektirdiği hâllerde).
@@ -142,7 +142,7 @@ Son güncelleme: 21 Aralık 2026.`,
 • Performans ve analiz çerezleri: Sitenin nasıl kullanıldığını anlamamıza ve iyileştirmemize yardımcı olan, toplu ve anonim istatistik üretir. Yalnızca açık rızanızla ve kullanılması hâlinde devreye girer.
 
 ## 3. Üçüncü Taraf Çerezleri
-Ödeme sayfasında iyzico, görsel ve video içeriklerinde ilgili barındırma hizmetleri, sosyal medya bağlantılarında ise ilgili platformlar kendi çerezlerini yerleştirebilir. Bu çerezler ilgili üçüncü tarafların gizlilik politikalarına tabidir.
+Ödeme sayfasında ödeme kuruluşu, görsel ve video içeriklerinde ilgili barındırma hizmetleri, sosyal medya bağlantılarında ise ilgili platformlar kendi çerezlerini yerleştirebilir. Bu çerezler ilgili üçüncü tarafların gizlilik politikalarına tabidir.
 
 ## 4. Çerezleri Nasıl Yönetebilirsiniz?
 Tarayıcı ayarlarınızdan çerezleri görüntüleyebilir, silebilir veya engelleyebilirsiniz. Başlıca tarayıcıların çerez ayarları ilgili yardım sayfalarında açıklanmıştır. Zorunlu çerezleri engellemeniz hâlinde sepet, oturum ve ödeme gibi temel işlevler çalışmayabilir.
@@ -167,7 +167,7 @@ Bağış, kurban, iletişim veya başvuru formlarını doldurduğunuzda ad, soya
 Bilgileriniz; bağış ve kurban hizmetini yürütmek, ödemeleri doğrulamak, size makbuz, bilgilendirme ve kesim videosu iletmek, taleplerinizi yanıtlamak, hizmet kalitesini artırmak ve yasal yükümlülükleri yerine getirmek amacıyla kullanılır. Bilgileriniz satılmaz, kiralanmaz ve pazarlama amacıyla üçüncü kişilerle paylaşılmaz.
 
 ## 3. Ödeme Güvenliği
-Kart numarası ve CVV bilgileri Dernek sunucularında tutulmaz. Kartla ödeme, iyzico'nun 3D Secure destekli güvenli ödeme sayfasında gerçekleşir. Sitemiz ile ödeme sayfası arasındaki iletişim şifreli (HTTPS) bağlantı üzerinden yapılır.
+Kart numarası ve CVV bilgileri Dernek sunucularında tutulmaz. Kartla ödeme, lisanslı ödeme kuruluşunun 3D Secure destekli güvenli ödeme sayfasında gerçekleşir. Sitemiz ile ödeme sayfası arasındaki iletişim şifreli (HTTPS) bağlantı üzerinden yapılır.
 
 ## 4. Bilgilerin Paylaşılması
 Bilgileriniz yalnızca hizmetin sunulması için gerekli ölçüde; ödeme kuruluşları, barındırma ve iletişim altyapısı sağlayıcıları, saha ekipleri ve yetkili kamu mercileri ile paylaşılabilir. Hizmet sağlayıcılar, bilgilerinizi yalnızca bizim talimatlarımız doğrultusunda ve gizlilik yükümlülükleri altında işler.
@@ -236,7 +236,7 @@ Bağışlar, karşılıksız ve gönüllü yardımdır. Bağışçı, bağışı
 Tutarlar Türk lirası cinsinden ve sitede ödeme anında gösterilen güncel fiyat üzerinden hesaplanır. Kurban hisselerinde fiyat; kurbanlık türüne, bölgeye ve hisse sayısına göre belirlenir. Ödeme, kredi/banka kartı (3D Secure) veya EFT/havale yoluyla yapılabilir.
 
 ## 3. Bağışın Kesinleşmesi
-Kartlı ödemelerde bağış, ödemenin iyzico tarafından başarıyla doğrulanmasıyla; EFT/havale ödemelerinde ise dekont ve banka hareketinin yetkili yönetici tarafından kontrol edilip onaylanmasıyla kesinleşir. Ödeme kesinleşmeden kapasite kullanılmış sayılmaz.
+Kartlı ödemelerde bağış, ödemenin ödeme kuruluşu tarafından başarıyla doğrulanmasıyla; EFT/havale ödemelerinde ise dekont ve banka hareketinin yetkili yönetici tarafından kontrol edilip onaylanmasıyla kesinleşir. Ödeme kesinleşmeden kapasite kullanılmış sayılmaz.
 
 ## 4. Kurban Kapasitesi ve Süreler
 Kartlı ödeme için 30 dakika, EFT/havale için 24 saat boyunca ilgili kapasite geçici olarak ayrılır. Bu süre içinde ödeme tamamlanmazsa ayrılan kapasite serbest bırakılabilir. Büyükbaş kurbanlarda bir hayvan en fazla yedi hisseden oluşur; aynı siparişteki hisseler tek hayvan havuzunda tutulur.
@@ -280,7 +280,7 @@ Sözleşme'nin konusu, Alıcı'nın Satıcı'ya ait internet sitesinden elektron
 Hizmetin türü, bölgesi, hisse sayısı ve bedeli sitede sipariş sayfasında gösterilir. Gösterilen fiyatlar Türk lirası cinsindendir ve ödeme anında geçerli olan fiyattır. Kurban organizasyonu, Alıcı'nın vekâleti ile Satıcı tarafından dinî usullere ve mevzuata uygun şekilde yürütülür.
 
 ## MADDE 4 – ÖDEME
-Ödeme, iyzico'nun 3D Secure destekli güvenli ödeme altyapısı üzerinden kredi/banka kartı ile veya EFT/havale yoluyla yapılır. Kart bilgileri Satıcı tarafından saklanmaz. EFT/havale ile yapılan ödemelerde sipariş, dekont ve banka hareketinin Satıcı tarafından onaylanmasıyla kesinleşir. Ödeme kesinleşmeden sipariş kapasitesi kullanılmış sayılmaz.
+Ödeme, lisanslı ödeme kuruluşunun 3D Secure destekli güvenli ödeme altyapısı üzerinden kredi/banka kartı ile veya EFT/havale yoluyla yapılır. Kart bilgileri Satıcı tarafından saklanmaz. EFT/havale ile yapılan ödemelerde sipariş, dekont ve banka hareketinin Satıcı tarafından onaylanmasıyla kesinleşir. Ödeme kesinleşmeden sipariş kapasitesi kullanılmış sayılmaz.
 
 ## MADDE 5 – İFA VE TESLİM
 Hizmet, kurbanın kesilmesi ve dağıtılması ile ifa edilir. Kesim videosu, Alıcı'nın beyan ettiği telefon numarası (WhatsApp) veya e-posta adresine, kişiye özel ve süreli erişim bağlantısı ile iletilir. Hizmetin ifa zamanı, ilgili organizasyonun kesim takvimine göre değişebilir. Alıcı'nın hatalı veya erişilemeyen iletişim bilgisi vermesinden kaynaklanan gecikmelerden Satıcı sorumlu değildir.
