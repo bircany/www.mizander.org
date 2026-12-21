@@ -54,8 +54,8 @@ export const Categories: CollectionConfig = {
       },
       hooks: {
         beforeValidate: [
-          ({ data }) => {
-            if (!data?.slug && data?.name) {
+          ({ data, value }) => {
+            if (!data?.slug && !value && data?.name) {
               const name = typeof data.name === "string" ? data.name : data.name?.tr;
               return name
                 ?.toLowerCase()
@@ -65,7 +65,7 @@ export const Categories: CollectionConfig = {
                 .replace(/-+/g, "-");
             }
 
-            return data?.slug;
+            return data?.slug ?? value;
           },
         ],
       },
