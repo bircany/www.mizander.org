@@ -108,7 +108,7 @@ export const PANEL_NAVIGATION_GROUPS: readonly PanelNavigationGroup[] = [
     items: [
       { href: "/panel/metinler", icon: "pages", isAvailable: true, label: "Site Metinleri", roles: PANEL_ROUTE_ACCESS.content, route: "content" },
       { href: "/panel/icerikler", icon: "content", isAvailable: true, label: "Haberler ve Sayfalar", roles: PANEL_ROUTE_ACCESS.content, route: "content" },
-      { href: "/panel/mesajlar", icon: "contactMessages", isAvailable: true, label: "İletişim Mesajları", roles: PANEL_ROUTE_ACCESS.contactMessages, route: "contactMessages" },
+      { href: "/panel/mesajlar", icon: "contactMessages", isAvailable: true, label: "Posta Kutusu", roles: PANEL_ROUTE_ACCESS.contactMessages, route: "contactMessages" },
       { href: "/panel/whatsapp", icon: "whatsapp", isAvailable: true, label: "WhatsApp Bağlantısı", roles: PANEL_ROUTE_ACCESS.whatsapp, route: "whatsapp" },
       { href: "/panel/kullanicilar", icon: "users", isAvailable: true, label: "Kullanıcılar", roles: PANEL_ROUTE_ACCESS.users, route: "users" },
     ],
