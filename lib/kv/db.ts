@@ -28,11 +28,13 @@ export type KvDonor = {
 
 export type KvVideo = {
   id: string;
+  title: string | null;
   original_name: string;
   size_bytes: string;
   uploaded_by: string | null;
   created_at: string;
   sent_count: number;
+  last_sent_at: string | null;
 };
 
 const donorSelect = `
@@ -62,13 +64,15 @@ export async function findDonorByCode(code: string) {
 }
 
 export async function listVideos(day: "today" | "yesterday" | "all" = "all", unsentOnly = false) {
+  await ensureKvSchema();
   const where: string[] = [];
   if (day === "today") where.push("v.created_at >= date_trunc('day', now())");
   if (day === "yesterday") where.push("v.created_at >= date_trunc('day', now()) - interval '1 day' and v.created_at < date_trunc('day', now())");
   if (unsentOnly) where.push("not exists(select 1 from kv_sends s where s.video_id = v.id and s.status = 'sent')");
   const result = await deliveryQuery<KvVideo>(
-    `select v.id::text, v.original_name, v.size_bytes::text, v.uploaded_by, v.created_at::text,
-       (select count(*)::int from kv_sends s where s.video_id = v.id and s.status = 'sent') as sent_count
+    `select v.id::text, v.title, v.original_name, v.size_bytes::text, v.uploaded_by, v.created_at::text,
+       (select count(*)::int from kv_sends s where s.video_id = v.id and s.status = 'sent') as sent_count,
+       (select max(s.sent_at)::text from kv_sends s where s.video_id = v.id and s.status = 'sent') as last_sent_at
      from kv_videos v ${where.length ? `where ${where.join(" and ")}` : ""} order by v.created_at desc limit 500`,
   );
   return result.rows;

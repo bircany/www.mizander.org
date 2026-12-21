@@ -193,6 +193,13 @@ export async function sendVideoToDonor(videoId: string, rawCode: string): Promis
   }
 }
 
+export async function renameVideo(videoId: string, title: string) {
+  await requireAdminUser(["admin"]);
+  await ensureKvSchema();
+  await deliveryQuery("update kv_videos set title = $2 where id = $1", [videoId, title.trim().slice(0, 120) || null]);
+  revalidatePath("/panel/kurban/galeri");
+}
+
 export async function deleteVideo(videoId: string) {
   await requireAdminUser(["admin"]);
   const row = (await deliveryQuery<{ stored_name: string; storage: string }>("delete from kv_videos where id = $1 returning stored_name, storage", [videoId])).rows[0];

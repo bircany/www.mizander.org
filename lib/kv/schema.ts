@@ -14,6 +14,7 @@ export function ensureKvSchema() {
       alter table kv_donors add column if not exists on_behalf_of text;
       alter table kv_donors add column if not exists proxy_confirmed boolean not null default false;
       alter table kv_donors add column if not exists payment_method text;
+      alter table kv_videos add column if not exists title text;
       create table if not exists kv_animal_types (
         name text primary key,
         sort_order serial,
