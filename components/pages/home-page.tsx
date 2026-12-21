@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { cn } from "@/lib/utils";
@@ -83,9 +84,15 @@ export function HomePage() {
     return () => clearInterval(timer);
   }, [slides.length]);
 
+  const router = useRouter();
   const [activeTab, setActiveTab] = useState(0);
   const tabCategoryNames = ["Kurban", "Mescid", "Medrese", "Yetim", "Su Kuyusu", "Acil Yardım", "Sadaka"];
-  const tabAreas = allAreas.filter((area) => area.categoryName.toLocaleLowerCase("tr") === tabCategoryNames[activeTab].toLocaleLowerCase("tr"));
+  const goToCategory = (index: number) => {
+    if (index === 0) return router.push("/kurban");
+    const wanted = tabCategoryNames[index].toLocaleLowerCase("tr");
+    const match = allAreas.find((area) => area.categoryName.toLocaleLowerCase("tr") === wanted);
+    router.push(match ? `/bagis/${match.slug}` : "/bagis");
+  };
   const [activeTestimonial, setActiveTestimonial] = useState(0);
   const [hoveredFeature, setHoveredFeature] = useState<number | null>(null);
   const donationTabs = ["qurbani", "temple_hindu", "school", "child_care", "water_drop", "emergency", "volunteer_activism"].map((icon, index) => ({
@@ -620,29 +627,11 @@ export function HomePage() {
               activeIndex={activeTab}
               onSelect={(index) => {
                 setActiveTab(index);
+                goToCategory(index);
               }}
             />
           </div>
 
-          <div className="mx-auto mt-10 grid max-w-5xl gap-5 sm:grid-cols-2 lg:grid-cols-3" id="kategori-alanlari">
-            {tabAreas.map((area) => (
-              <Link className="group overflow-hidden rounded-2xl border border-outline-variant/20 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg" href={`/bagis/${area.slug}`} key={area.id}>
-                <div className="relative h-40 overflow-hidden bg-surface-container">
-                  {area.image ? <Image alt={area.title} className="object-cover transition duration-500 group-hover:scale-105" fill sizes="(max-width: 768px) 100vw, 33vw" src={area.image} /> : null}
-                </div>
-                <div className="p-5">
-                  <h3 className="text-lg font-semibold text-on-surface">{area.title}</h3>
-                  <p className="mt-1 line-clamp-2 text-sm text-on-surface-variant/70">{area.excerpt}</p>
-                  <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-secondary">{t("common.donate")} →</span>
-                </div>
-              </Link>
-            ))}
-            {tabAreas.length === 0 ? (
-              <div className="rounded-2xl border border-dashed border-outline-variant/40 p-6 text-center text-sm text-on-surface-variant sm:col-span-2 lg:col-span-3">
-                <Link className="font-semibold text-secondary underline" href={activeTab === 0 ? "/kurban" : "/bagis"}>{activeTab === 0 ? t("common.qurbani") : t("home.noDonationAreas")} →</Link>
-              </div>
-            ) : null}
-          </div>
         </div>
       </section>
 
