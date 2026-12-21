@@ -10,15 +10,13 @@ export function requiresSameOrigin(path: string, method: string) {
 export function hasSameOrigin(request: Request) {
   try {
     const origin = request.headers.get("origin");
-    const target = new URL(request.url);
-    // Next may normalize the URL hostname to localhost behind its dev proxy.
+    if (!origin) return false;
     // Host is the browser's request authority; never trust forwarded-host input.
-    const host = request.headers.get("host");
-    if (host) {
-      if (!/^[a-z0-9.\-\[\]:]+$/i.test(host)) return false;
-      target.host = host;
-    }
-    return !!origin && new URL(origin).origin === target.origin &&
+    // Only host[:port] is compared: behind a TLS-terminating proxy (Traefik/Coolify) the
+    // server sees http:// in request.url while the browser's Origin is https://.
+    const host = request.headers.get("host") || new URL(request.url).host;
+    if (!/^[a-z0-9.\-\[\]:]+$/i.test(host)) return false;
+    return new URL(origin).host.toLowerCase() === host.toLowerCase() &&
       !["cross-site"].includes(request.headers.get("sec-fetch-site") || "");
   } catch { return false; }
 }
