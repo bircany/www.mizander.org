@@ -132,8 +132,8 @@ export async function getNewsAdminData() {
         title: localizedText(post.title, locale),
         excerpt: localizedText(post.excerpt, locale),
         coverImageAlt: localizedText(post.coverImageAlt, locale),
-        metaTitle: text(localizedMeta.title),
-        metaDescription: text(localizedMeta.description),
+        metaTitle: localizedText(meta.title, locale) || text(localizedMeta.title),
+        metaDescription: localizedText(meta.description, locale) || text(localizedMeta.description),
         tags: normalizeTags(localizedObject(post.tags, locale)),
         blocks: normalizeNewsBlocks(localizedObject(post.contentBlocks, locale)),
       }];
