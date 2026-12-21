@@ -19,7 +19,7 @@ type Props = {
 export function DonationAreaDetail({ area, locale }: Props) {
   const { items, addItem, clearCart, updateTitles } = useCart();
   const { formatPrice } = useCurrency();
-  const [selectedAmount, setSelectedAmount] = useState<number | null>(null);
+  const [selectedAmount, setSelectedAmount] = useState<number | null>(area.pricingModel === "free" ? (area.suggestedAmounts[1] ?? area.suggestedAmounts[0] ?? null) : null);
   const [customAmount, setCustomAmount] = useState("");
   const [quantity, setQuantity] = useState(1);
   const [notice, setNotice] = useState<string | null>(null);

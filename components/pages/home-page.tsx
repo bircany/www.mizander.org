@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { cn } from "@/lib/utils";
@@ -67,6 +66,7 @@ const stories = [
 export function HomePage() {
   const { t, dir, locale } = useLanguage();
   const [donationAreas, setDonationAreas] = useState<DonationAreaCard[]>([]);
+  const [allAreas, setAllAreas] = useState<(DonationAreaCard & { categoryName: string })[]>([]);
   const [donationAreasLoading, setDonationAreasLoading] = useState(true);
   const [currentSlide, setCurrentSlide] = useState(0);
   const slides = [
@@ -83,9 +83,9 @@ export function HomePage() {
     return () => clearInterval(timer);
   }, [slides.length]);
 
-  const router = useRouter();
   const [activeTab, setActiveTab] = useState(0);
-  const donationTabHrefs = ["/kurban", "/bagis?kategori=mescid", "/bagis?kategori=medrese", "/bagis?kategori=yetim", "/bagis?kategori=su-kuyusu", "/bagis?kategori=acil-yardim", "/bagis"];
+  const tabCategoryNames = ["Kurban", "Mescid", "Medrese", "Yetim", "Su Kuyusu", "Acil Yardım", "Sadaka"];
+  const tabAreas = allAreas.filter((area) => area.categoryName.toLocaleLowerCase("tr") === tabCategoryNames[activeTab].toLocaleLowerCase("tr"));
   const [activeTestimonial, setActiveTestimonial] = useState(0);
   const [hoveredFeature, setHoveredFeature] = useState<number | null>(null);
   const donationTabs = ["qurbani", "temple_hindu", "school", "child_care", "water_drop", "emergency", "volunteer_activism"].map((icon, index) => ({
@@ -125,6 +125,10 @@ export function HomePage() {
         const payload = await response.json();
         if (!active) return;
         const areas = Array.isArray(payload?.areas) ? payload.areas : [];
+        setAllAreas(areas.map((area: { id?: string; slug?: string; title?: string; excerpt?: string; category?: { name?: string } | null; image?: { src?: string } | null }) => ({
+          id: String(area.id || area.title), slug: area.slug || String(area.id), title: area.title || "", excerpt: area.excerpt || "",
+          category: area.category?.name || "", categoryName: area.category?.name || "", image: area.image?.src || null,
+        })));
         setDonationAreas(
           areas.slice(0, 3).map((area: {
             id?: string;
@@ -616,9 +620,28 @@ export function HomePage() {
               activeIndex={activeTab}
               onSelect={(index) => {
                 setActiveTab(index);
-                router.push(donationTabHrefs[index] ?? "/bagis");
               }}
             />
+          </div>
+
+          <div className="mx-auto mt-10 grid max-w-5xl gap-5 sm:grid-cols-2 lg:grid-cols-3" id="kategori-alanlari">
+            {tabAreas.map((area) => (
+              <Link className="group overflow-hidden rounded-2xl border border-outline-variant/20 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg" href={`/bagis/${area.slug}`} key={area.id}>
+                <div className="relative h-40 overflow-hidden bg-surface-container">
+                  {area.image ? <Image alt={area.title} className="object-cover transition duration-500 group-hover:scale-105" fill sizes="(max-width: 768px) 100vw, 33vw" src={area.image} /> : null}
+                </div>
+                <div className="p-5">
+                  <h3 className="text-lg font-semibold text-on-surface">{area.title}</h3>
+                  <p className="mt-1 line-clamp-2 text-sm text-on-surface-variant/70">{area.excerpt}</p>
+                  <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-secondary">{t("common.donate")} →</span>
+                </div>
+              </Link>
+            ))}
+            {tabAreas.length === 0 ? (
+              <div className="rounded-2xl border border-dashed border-outline-variant/40 p-6 text-center text-sm text-on-surface-variant sm:col-span-2 lg:col-span-3">
+                <Link className="font-semibold text-secondary underline" href={activeTab === 0 ? "/kurban" : "/bagis"}>{activeTab === 0 ? t("common.qurbani") : t("home.noDonationAreas")} →</Link>
+              </div>
+            ) : null}
           </div>
         </div>
       </section>
