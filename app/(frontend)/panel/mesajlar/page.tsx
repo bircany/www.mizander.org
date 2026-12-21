@@ -4,6 +4,7 @@ import { ManagementShell } from "@/components/admin/management-shell";
 import { PanelPageHeader } from "@/components/admin/panel-ui";
 import { requireAdminUser } from "@/lib/admin/data";
 import { PANEL_ROUTE_ACCESS } from "@/lib/auth/panel-access";
+import { getPayloadClient } from "@/lib/payload";
 import { isMailConfigured, listInbox, readMail, type MailDetail, type MailSummary } from "@/lib/mail/inbox";
 
 export const dynamic = "force-dynamic";
@@ -24,6 +25,13 @@ export default async function MailInboxPage({ searchParams }: { searchParams: Pr
   let total = 0;
   let open: MailDetail | null = null;
   let error = "";
+  type SiteForm = { id: number | string; type?: string; name?: string; subject?: string; program?: string; status?: string; createdAt: string };
+  let forms: SiteForm[] = [];
+  try {
+    const payload = await getPayloadClient();
+    const result = await payload.find({ collection: "contact-messages" as never, overrideAccess: true, sort: "-createdAt", limit: 20, depth: 0 } as never);
+    forms = result.docs as unknown as SiteForm[];
+  } catch {}
   const configured = isMailConfigured();
   if (configured) {
     try {
@@ -38,6 +46,29 @@ export default async function MailInboxPage({ searchParams }: { searchParams: Pr
     <ManagementShell currentPath="/panel/mesajlar" name={user.name || user.email} role={user.role}>
       <div className="space-y-6">
         <PanelPageHeader description="info@mizander.org adresine gelen postalar. Okunmamışlar kalın görünür." eyebrow="Posta" title="Posta Kutusu" />
+        <section className="overflow-hidden rounded-2xl border border-[var(--admin-border)] bg-white">
+          <div className="flex items-center justify-between border-b border-[var(--admin-border)] px-4 py-3">
+            <div>
+              <p className="text-sm font-semibold">Site formlarından gelenler</p>
+              <p className="text-xs text-[var(--admin-muted)]">İletişim ve talebe başvuru formları · {forms.filter((f) => f.status === "unread").length} okunmamış</p>
+            </div>
+          </div>
+          <ul className="max-h-72 divide-y divide-[var(--admin-border)] overflow-y-auto">
+            {forms.map((form) => (
+              <li key={form.id}>
+                <Link className="flex items-center gap-3 p-3 hover:bg-gray-50" href={`/panel/mesajlar/${form.id}`}>
+                  <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[var(--admin-primary-strong)] text-xs font-semibold text-white">{form.type === "student" ? "TB" : "İL"}</span>
+                  <span className="min-w-0 flex-1">
+                    <span className={`block truncate text-sm ${form.status === "unread" ? "font-bold" : ""}`}>{form.status === "unread" ? "● " : ""}{form.name}</span>
+                    <span className="block truncate text-sm text-[var(--admin-muted)]">{form.type === "student" ? `Talebe başvurusu · ${form.program ?? ""}` : form.subject}</span>
+                  </span>
+                  <span className="shrink-0 text-[11px] text-[var(--admin-muted)]">{shortDate(form.createdAt)}</span>
+                </Link>
+              </li>
+            ))}
+            {!forms.length ? <li className="p-6 text-center text-sm text-[var(--admin-muted)]">Henüz form mesajı yok.</li> : null}
+          </ul>
+        </section>
         {!configured ? (
           <p className="rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">Posta bağlantısı henüz yapılandırılmadı. Sunucu ayarlarına MAIL_IMAP_USER ve MAIL_IMAP_PASSWORD eklenmeli.</p>
         ) : error ? (
