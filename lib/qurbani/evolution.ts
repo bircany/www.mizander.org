@@ -18,7 +18,7 @@ export type EvolutionWebhookStatus = {
   message: string;
 };
 
-const deliveryWebhookUrl = `${(process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://www.mizander.org").replace(/\/$/, "")}/api/delivery/evolution/webhook`;
+const deliveryWebhookUrl = `${(process.env.EVOLUTION_WEBHOOK_BASE_URL?.trim() || process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://www.mizander.org").replace(/\/$/, "")}/api/delivery/evolution/webhook`;
 const deliveryWebhookEvents = [
   "SEND_MESSAGE",
   "MESSAGES_UPDATE",
