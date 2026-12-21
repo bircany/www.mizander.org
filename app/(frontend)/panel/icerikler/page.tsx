@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { FileText, Images, Newspaper, Tags } from "lucide-react";
+import { FileText, Images, Newspaper, Search, Tags, Type } from "lucide-react";
 
 import { ManagementShell } from "@/components/admin/management-shell";
+import { PagesTabs } from "@/components/admin/pages-tabs";
 import { PanelPageHeader } from "@/components/admin/panel-ui";
 import { requireAdminUser } from "@/lib/admin/data";
 import { PANEL_ROUTE_ACCESS } from "@/lib/auth/panel-access";
@@ -9,6 +10,8 @@ import { PANEL_ROUTE_ACCESS } from "@/lib/auth/panel-access";
 export const dynamic = "force-dynamic";
 
 const contentLinks = [
+  { href: "/panel/metinler", icon: Type, title: "Sayfa metinleri", description: "Anasayfa, Hakkımızda, Kurban ve tüm sayfaların yazılarını üç dilde düzenleyin." },
+  { href: "/panel/seo", icon: Search, title: "SEO · GEO · AEO", description: "Başlık, açıklama, yapay zekâ özeti ve sık sorulan sorular." },
   { href: "/panel/icerik/haberler", icon: Newspaper, title: "Haberler", description: "Haberleri ve haber kategorilerini yönetin." },
   { href: "/panel/icerik/kategoriler", icon: Tags, title: "Bağış kategorileri", description: "Bağışları sitede gruplandıran kategorileri düzenleyin." },
   { href: "/panel/icerik/sayfalar", icon: FileText, title: "Sayfalar", description: "Sabit sayfaları ve bağış başarı mesajını düzenleyin." },
@@ -20,7 +23,8 @@ export default async function UnifiedContentPage() {
   return (
     <ManagementShell currentPath="/panel/icerikler" name={user.name || user.email} role={user.role}>
       <div className="space-y-6">
-        <PanelPageHeader description="Sitede ziyaretçilerin gördüğü bütün metin ve görseller dört anlaşılır bölümde toplanır." eyebrow="Site yönetimi" title="İçerikler" />
+        <PanelPageHeader description="Sitede ziyaretçilerin gördüğü bütün metin ve görseller tek yerde toplanır." eyebrow="Site yönetimi" title="Sayfalar" />
+        <PagesTabs active="/panel/icerikler" />
         <section className="grid gap-4 sm:grid-cols-2">
           {contentLinks.map((item) => {
             const Icon = item.icon;

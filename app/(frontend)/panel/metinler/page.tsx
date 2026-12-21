@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { ManagementShell } from "@/components/admin/management-shell";
+import { PagesTabs } from "@/components/admin/pages-tabs";
 import { PanelPageHeader } from "@/components/admin/panel-ui";
 import { SiteTextEditor } from "@/components/admin/site-text-editor";
 import { requireAdminUser } from "@/lib/admin/data";
@@ -31,9 +32,10 @@ export default async function SiteTextsPage({ searchParams }: { searchParams: Pr
   const chip = (active: boolean) => `rounded-full border px-4 py-2 text-sm font-medium ${active ? "border-[var(--admin-primary-strong)] bg-[var(--admin-primary-strong)] text-white" : "border-[var(--admin-border)] bg-white"}`;
 
   return (
-    <ManagementShell currentPath="/panel/metinler" name={user.name || user.email} role={user.role}>
+    <ManagementShell currentPath="/panel/icerikler" name={user.name || user.email} role={user.role}>
       <div className="space-y-6">
-        <PanelPageHeader eyebrow="Site" title="Site Metinleri" description="Anasayfa, Hakkımızda, Kurban ve diğer sayfaların yazılarını buradan değiştirin. Kaydedince site hemen güncellenir." />
+        <PanelPageHeader eyebrow="Site" title="Sayfa metinleri" description="Anasayfa, Hakkımızda, Kurban ve diğer sayfaların yazılarını buradan değiştirin. Kaydedince site hemen güncellenir." />
+        <PagesTabs active="/panel/metinler" />
         <div className="flex flex-wrap gap-2">
           {Object.entries(SITE_TEXT_SECTIONS).map(([key, label]) => <Link className={chip(section === key)} href={`/panel/metinler?bolum=${key}&dil=${locale}`} key={key}>{label}</Link>)}
         </div>
@@ -41,7 +43,7 @@ export default async function SiteTextsPage({ searchParams }: { searchParams: Pr
           {locales.map((l) => <Link className={chip(locale === l.key)} href={`/panel/metinler?bolum=${section}&dil=${l.key}`} key={l.key}>{l.label}</Link>)}
         </div>
         <SiteTextEditor key={`${section}-${locale}`} locale={locale} rows={rows} />
-        <p className="text-sm text-[var(--admin-muted)]">Haberler, bağış alanları ve EFT/KVKK gibi sayfalar için <Link className="font-medium underline" href="/panel/icerikler">Site İçerikleri</Link> bölümünü kullanın.</p>
+        <p className="text-sm text-[var(--admin-muted)]">Arama motoru ve yapay zekâ ayarları için <Link className="font-medium underline" href="/panel/seo">SEO · GEO · AEO</Link> sekmesini kullanın.</p>
       </div>
     </ManagementShell>
   );
