@@ -5,7 +5,7 @@ export const dynamic = "force-dynamic";
 export async function GET(request: Request) {
   const origin = process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/$/, "") || new URL(request.url).origin;
   const seo = await getAllSeo();
-  const lines = ["# Mizan Derneği", "", "> Elbistan merkezli Mizan İnsani Yardım Derneği: kurban, zekât ve bağış hizmetleri.", ""];
+  const lines = ["# Mizan Derneği", "", "> Elbistan merkezli Mizan İnsani Yardım Derneği: Afrika’da yemek ve kurban yardımı, Kur’an kursu ve Mizan Mescidi çalışmaları.", ""];
   for (const page of SEO_PAGES) {
     const record = seo.get(page.path);
     if (record?.noindex) continue;
