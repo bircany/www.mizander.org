@@ -32,29 +32,11 @@ const socialLinks = [
     ),
   },
   {
-    href: "#",
-    label: "Facebook",
-    icon: (
-      <svg className="w-4 h-4" viewBox="0 0 512 512" fill="currentColor">
-        <path d="M504 256C504 119 393 8 256 8S8 119 8 256c0 123.78 90.69 226.38 209.25 245V327.69h-63V256h63v-54.64c0-62.15 37-96.48 93.67-96.48 27.14 0 55.52 4.84 55.52 4.84v61h-31.28c-30.8 0-40.41 19.12-40.41 38.73V256h68.78l-11 71.69h-57.78V501C413.31 482.38 504 379.78 504 256z" />
-      </svg>
-    ),
-  },
-  {
     href: "https://www.youtube.com/@MizanMektebiHamzaALG%C3%9CLHoca",
     label: "YouTube",
     icon: (
       <svg className="w-4 h-4" viewBox="0 0 576 512" fill="currentColor">
         <path d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z" />
-      </svg>
-    ),
-  },
-  {
-    href: "#",
-    label: "Twitter",
-    icon: (
-      <svg className="w-4 h-4" viewBox="0 0 512 512" fill="currentColor">
-        <path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z" />
       </svg>
     ),
   },
@@ -104,7 +86,7 @@ export default function Footer() {
 
           <div>
             <h4 className="mb-5 text-base font-semibold text-gray-900">
-              {t("common.home")}
+              {t("footer.quickTitle")}
             </h4>
             <div className="mb-5 h-[2px] w-12 rounded-full bg-primary/30" />
             <ul className="space-y-3 text-base text-gray-600">
@@ -123,7 +105,7 @@ export default function Footer() {
 
           <div>
             <h4 className="mb-5 text-base font-semibold text-gray-900">
-              {t("common.about")}
+              {t("footer.legalTitle")}
             </h4>
             <div className="mb-5 h-[2px] w-12 rounded-full bg-primary/30" />
             <ul className="space-y-3 text-base text-gray-600">
@@ -161,10 +143,10 @@ export default function Footer() {
                   mail
                 </span>
                 <a
-                  href="mailto:info@mizandernegi.org"
+                  href="mailto:info@mizander.org"
                   className="transition-colors duration-200 hover:text-primary"
                 >
-                  info@mizandernegi.org
+                  info@mizander.org
                 </a>
               </div>
               <div className="flex items-center gap-3">
@@ -172,10 +154,10 @@ export default function Footer() {
                   mail
                 </span>
                 <a
-                  href="mailto:bagis@mizandernegi.org"
+                  href="mailto:bagis@mizander.org"
                   className="transition-colors duration-200 hover:text-primary"
                 >
-                  bagis@mizandernegi.org
+                  bagis@mizander.org
                 </a>
               </div>
               <div className="flex items-center gap-3">

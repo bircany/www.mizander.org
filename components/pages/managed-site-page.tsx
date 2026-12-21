@@ -21,7 +21,9 @@ export async function ManagedSitePage({ slug }: { slug: string }) {
           {page?.updatedAt ? <p className="mt-4 text-sm text-on-surface-variant">Son güncelleme: {new Date(page.updatedAt).toLocaleDateString(localeTag(locale), { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Istanbul" })}</p> : null}
         </header>
         <div className="mt-10 space-y-6 whitespace-pre-line text-body-lg leading-8 text-on-surface-variant" dir={locale === "ar" ? "rtl" : "ltr"}>
-          {paragraphs.map((paragraph, index) => <p key={`${index}-${paragraph.slice(0, 24)}`}>{paragraph}</p>)}
+          {paragraphs.map((paragraph, index) => paragraph.startsWith("## ")
+            ? <h2 className="pt-4 text-headline-md font-semibold text-on-surface" key={`${index}-${paragraph.slice(0, 24)}`}>{paragraph.slice(3)}</h2>
+            : <p key={`${index}-${paragraph.slice(0, 24)}`}>{paragraph}</p>)}
         </div>
       </article>
     </main>

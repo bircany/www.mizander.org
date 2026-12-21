@@ -5,7 +5,7 @@ import { getPublishedNews } from "@/lib/public/news";
 import { getPublishedPages } from "@/lib/public/pages";
 import { isManagedSitePageSlug } from "@/lib/site-pages";
 
-const baseUrl = "https://www.mizandernegi.org";
+const baseUrl = "https://mizander.org";
 
 const staticRoutes = [
   { url: "/", changefreq: "weekly" as const, priority: 1.0 },

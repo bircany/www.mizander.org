@@ -1,11 +1,9 @@
 import Link from "next/link";
 
 const tabs = [
-  { href: "/panel/icerikler", label: "Genel bakış" },
-  { href: "/panel/metinler", label: "Sayfa metinleri" },
-  { href: "/panel/icerik/haberler", label: "Haberler" },
-  { href: "/panel/icerik/kategoriler", label: "Kategoriler" },
-  { href: "/panel/icerik/sayfalar", label: "Sabit sayfalar" },
+  { href: "/panel/icerik/haberler", label: "Haberler / Blog" },
+  { href: "/panel/icerik/kategoriler", label: "Bağış kategorileri" },
+  { href: "/panel/icerik/sayfalar", label: "Yasal ve sabit sayfalar" },
   { href: "/panel/icerik/medya", label: "Fotoğraflar" },
   { href: "/panel/seo", label: "SEO · GEO · AEO" },
 ] as const;

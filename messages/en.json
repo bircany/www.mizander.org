@@ -243,6 +243,8 @@
     "increase": "Increase {item}"
   },
   "footer": {
+    "quickTitle": "Organization",
+    "legalTitle": "Legal",
     "description": "Based in Elbistan, Mizan Association set out to bring balance and hope to oppressed people around the world.",
     "quickLinks": [
       "About Us",

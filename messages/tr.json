@@ -243,6 +243,8 @@
     "increase": "{item} artır"
   },
   "footer": {
+    "quickTitle": "Kurumsal",
+    "legalTitle": "Yasal ve Güvenlik",
     "description": "Elbistan merkezli Mizan Derneği, dünyanın dört bir yanındaki mazlumlara denge ve umut olmak için yola çıkmıştır.",
     "quickLinks": [
       "Hakkımızda",

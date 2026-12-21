@@ -1,8 +1,8 @@
 import { Resend as ResendClient } from "resend";
 
-const FROM_EMAIL = process.env.FROM_EMAIL || "noreply@mizandernegi.org";
+const FROM_EMAIL = process.env.FROM_EMAIL || "noreply@mizander.org";
 const ADMIN_EMAIL =
-  process.env.CONTACT_NOTIFICATION_EMAIL || "info@mizandernegi.org";
+  process.env.CONTACT_NOTIFICATION_EMAIL || "info@mizander.org";
 
 function getClient() {
   const apiKey = process.env.RESEND_API_KEY;
