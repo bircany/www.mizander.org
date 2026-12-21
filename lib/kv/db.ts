@@ -1,6 +1,7 @@
 import "server-only";
 
 import { deliveryQuery } from "@/lib/delivery/db";
+import { ensureKvSchema } from "@/lib/kv/schema";
 
 export type KvDonor = {
   id: string;
@@ -8,6 +9,10 @@ export type KvDonor = {
   full_name: string;
   phone: string;
   tc_no: string | null;
+  email: string | null;
+  on_behalf_of: string | null;
+  proxy_confirmed: boolean;
+  payment_method: string | null;
   animal_type: string;
   quantity: number;
   price_try: string;
@@ -31,7 +36,7 @@ export type KvVideo = {
 };
 
 const donorSelect = `
-  select d.id::text, d.code, d.full_name, d.phone, d.tc_no, d.animal_type, d.quantity, d.price_try::text, d.note, d.marked_sent, d.group_id::text, g.code as group_code,
+  select d.id::text, d.code, d.full_name, d.phone, d.tc_no, d.email, d.on_behalf_of, d.proxy_confirmed, d.payment_method, d.animal_type, d.quantity, d.price_try::text, d.note, d.marked_sent, d.group_id::text, g.code as group_code,
     d.created_at::text,
     (select count(*)::int from kv_sends s where s.donor_id = d.id and s.status = 'sent') as send_count,
     (select max(s.sent_at)::text from kv_sends s where s.donor_id = d.id and s.status = 'sent') as last_sent_at,
@@ -39,6 +44,7 @@ const donorSelect = `
   from kv_donors d left join kv_groups g on g.id = d.group_id`;
 
 export async function listDonors(search = "") {
+  await ensureKvSchema();
   const q = search.trim();
   const result = q
     ? await deliveryQuery<KvDonor>(
@@ -50,6 +56,7 @@ export async function listDonors(search = "") {
 }
 
 export async function findDonorByCode(code: string) {
+  await ensureKvSchema();
   const result = await deliveryQuery<KvDonor>(`${donorSelect} where upper(d.code) = upper($1)`, [code.trim()]);
   return result.rows[0] ?? null;
 }
@@ -77,17 +84,19 @@ export async function dashboardCounts() {
   return result.rows[0];
 }
 
-export type KvGroup = { id: string; code: string; members: number; names: string };
+export type KvGroup = { id: string; code: string; members: number; names: string; animal_type: string | null; created_at: string };
 
 export async function listGroups() {
+  await ensureKvSchema();
   const result = await deliveryQuery<KvGroup>(
-    `select g.id::text, g.code, count(d.id)::int as members, coalesce(string_agg(d.full_name, ', ' order by d.id), '') as names
+    `select g.id::text, g.code, g.created_at::text, max(d.animal_type) as animal_type, count(d.id)::int as members, coalesce(string_agg(d.full_name || ' (' || d.code || ')', ', ' order by d.id), '') as names
      from kv_groups g left join kv_donors d on d.group_id = g.id group by g.id order by g.id desc limit 200`,
   );
   return result.rows;
 }
 
 export async function findGroupMembers(code: string) {
+  await ensureKvSchema();
   const result = await deliveryQuery<KvDonor>(
     `${donorSelect} where upper(g.code) = upper($1) order by d.id`,
     [code.trim()],

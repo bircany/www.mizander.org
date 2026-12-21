@@ -7,7 +7,7 @@ import { createDonor, type KvState } from "@/lib/kv/actions";
 
 const field = "mt-1 w-full rounded-xl border border-[var(--admin-border)] bg-white px-4 py-3 text-base";
 
-export function AddDonorButton() {
+export function AddDonorButton({ animalTypes }: { animalTypes: string[] }) {
   const [open, setOpen] = useState(false);
   const [state, action, pending] = useActionState<KvState, FormData>(createDonor, { ok: false, message: "" });
   const form = useRef<HTMLFormElement>(null);
@@ -30,11 +30,21 @@ export function AddDonorButton() {
             <label className="block text-sm font-medium">WhatsApp telefonu *<input className={field} inputMode="tel" name="phone" placeholder="0555 123 45 67" required /></label>
             <div className="grid grid-cols-2 gap-3">
               <label className="block text-sm font-medium">Kurban türü
-                <select className={field} name="animal_type"><option>Büyükbaş</option><option>Küçükbaş</option><option>Koç</option><option>Keçi</option><option>Adak</option><option>Akika</option><option>Şükür</option></select>
+                <select className={field} name="animal_type">{animalTypes.map((t) => <option key={t}>{t}</option>)}</select>
               </label>
               <label className="block text-sm font-medium">Adet<input className={field} defaultValue={1} min={1} name="quantity" type="number" /></label>
             </div>
             <label className="block text-sm font-medium">TC kimlik no (isteğe bağlı)<input className={field} inputMode="numeric" maxLength={11} name="tc_no" /></label>
+            <div className="grid grid-cols-2 gap-3">
+              <label className="block text-sm font-medium">E-posta (ops.)<input className={field} inputMode="email" name="email" type="email" /></label>
+              <label className="block text-sm font-medium">Adına kesilecek kişi (ops.)<input className={field} name="on_behalf_of" /></label>
+            </div>
+            <div className="grid grid-cols-2 items-end gap-3">
+              <label className="block text-sm font-medium">Ödeme şekli
+                <select className={field} name="payment_method"><option value="">Seçiniz</option><option>Kart</option><option>Havale/EFT</option><option>Nakit</option></select>
+              </label>
+              <label className="flex items-center gap-2 pb-3 text-sm font-medium"><input className="size-5" name="proxy_confirmed" type="checkbox" />Vekalet alındı</label>
+            </div>
             <div className="grid grid-cols-2 gap-3">
               <label className="block text-sm font-medium">Fiyat (TL)<input className={field} inputMode="decimal" name="price_try" placeholder="0" /></label>
               <label className="block text-sm font-medium">Not<input className={field} name="note" /></label>
