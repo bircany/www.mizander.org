@@ -43,7 +43,9 @@ function configuredPoolMaximum(isServerless: boolean) {
 
   // Payload keeps one client checked out to listen for connection errors.
   // A Vercel pool of one therefore leaves no client available for requests.
-  return isServerless ? 2 : 10;
+  // Uygulama iki havuz açar (Payload + teslimat); Supavisor oturum modu toplam
+  // 15 bağlantıya izin verdiği için sunucuda havuz başına 5 ile sınırlıyoruz.
+  return isServerless ? 2 : 5;
 }
 
 export function buildPostgresPoolConfig(databaseUrl: string): PoolConfig {
