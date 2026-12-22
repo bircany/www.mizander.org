@@ -81,7 +81,7 @@ export function Analytics() {
         </>
       ) : null}
       {consent === "unset" ? (
-        <div aria-label={text.label} className="fixed inset-x-3 bottom-24 z-[70] mx-auto max-w-2xl rounded-2xl border border-gray-200 bg-white p-4 shadow-2xl md:bottom-4" role="region">
+        <div aria-label={text.label} className="fixed inset-x-3 bottom-24 z-[110] mx-auto max-w-2xl rounded-2xl border border-gray-200 bg-white p-4 shadow-2xl md:bottom-4" role="region">
           <p className="text-sm text-gray-700">
             {text.body} <Link className="font-semibold text-primary underline" href="/cerez-politikasi">{text.policy}</Link>
           </p>
