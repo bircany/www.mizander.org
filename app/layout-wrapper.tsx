@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 
+import { Analytics } from "@/components/analytics";
 import Footer from "@/components/layout/Footer";
 import CartDrawer from "@/components/layout/cart-drawer";
 import Header from "@/components/layout/Header";
@@ -33,6 +34,7 @@ export default function LayoutWrapper({
           {!standalone ? <Footer /> : null}
           {!standalone ? <MobileBottomNav /> : null}
           {!standalone ? <CartDrawer /> : null}
+          {!standalone && !pathname.startsWith("/yonetim") ? <Analytics /> : null}
         </CurrencyProvider>
       </CartProvider>
     </LanguageProvider>

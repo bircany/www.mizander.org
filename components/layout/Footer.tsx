@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { SUPPORT_PHONE_DISPLAY, SUPPORT_PHONE_E164 } from "@/lib/contact";
+import { CookiePreferencesButton } from "@/components/analytics";
 import { useLanguage } from "@/lib/language-context";
 
 const footerLinks = {
@@ -119,6 +120,7 @@ export default function Footer() {
                   </Link>
                 </li>
               ))}
+              <li><CookiePreferencesButton /></li>
             </ul>
           </div>
 

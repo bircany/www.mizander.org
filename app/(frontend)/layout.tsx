@@ -3,7 +3,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "../globals.css";
-import { Analytics } from "@/components/analytics";
 import LayoutWrapper from "../layout-wrapper";
 import { withSeo } from "@/lib/seo";
 import { getSiteTextOverrides } from "@/lib/site-texts";
@@ -48,7 +47,6 @@ export default async function RootLayout({
       </head>
       <body className={`${inter.className} overflow-x-hidden`} suppressHydrationWarning>
         <LayoutWrapper textOverrides={textOverrides}>{children}</LayoutWrapper>
-        <Analytics />
       </body>
     </html>
   );
